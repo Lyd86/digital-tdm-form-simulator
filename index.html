@@ -3,1932 +3,1268 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HCTM Digital TDM Form & Stats Workflow Guide</title>
-  <!-- Tailwind CSS CDN -->
+  <title>Filling in Digital TDM Form (HCTM) — Interactive Guide</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            hctm: {
-              navy: '#0F2942',
-              blue: '#0077B6',
-              light: '#E6F4FA',
-              amber: '#F59E0B',
-              emerald: '#10B981',
-              red: '#EF4444',
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #F4F7FA;
-      color: #1E293B;
-    }
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F1F5F9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
-    }
-    /* Sheet Mockup Grid Borders */
-    .sheet-table th,
-    .sheet-table td {
-      border: 1px solid #CBD5E1;
-      padding: 6px 8px;
-      font-size: 0.78rem;
-    }
-    .sheet-header-cell {
-      background-color: #F1F5F9;
-      color: #475569;
-      font-weight: 600;
-      text-align: center;
-      font-size: 0.7rem;
-      user-select: none;
-    }
-    /* Smooth Fade Transition */
-    .step-fade {
-      animation: fadeIn 0.25s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    /* Print Styles for Checklist */
-    @media print {
-      .no-print { display: none !important; }
-      body { background: white; }
-    }
-    /* Google Sheets Realistic Chrome & Cells */
-    .gs-cell-active {
-      outline: 2px solid #1A73E8 !important;
-      outline-offset: -2px;
-      position: relative;
-      z-index: 5;
-    }
-    .gs-calendar-popover {
-      position: fixed;
-      z-index: 60;
-      width: 248px;
-      background: #FFFFFF;
-      border-radius: 10px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.2), 0 2px 6px rgba(15, 23, 42, 0.08);
-      border: 1px solid #DADCE0;
-      user-select: none;
-      animation: fadeIn 0.14s ease-out;
-    }
-    .gs-cal-day {
-      width: 30px;
-      height: 30px;
-      border-radius: 9999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      cursor: pointer;
-      transition: background-color 0.12s ease;
-    }
-    .gs-cal-day:hover {
-      background-color: #E8F0FE;
-      color: #1A73E8;
-    }
-    .gs-cal-day.selected {
-      background-color: #1A73E8;
-      color: #FFFFFF;
-      font-weight: 700;
-    }
-    .gs-cal-day.today {
-      border: 1.5px solid #1A73E8;
-      font-weight: 600;
-    }
-    .gs-menu-item {
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .mono { font-family: 'Roboto Mono', monospace; }
+    /* Google Sheets grid feel */
+    .gs-cell {
+      border-right: 1px solid #e2e3e3;
+      border-bottom: 1px solid #e2e3e3;
       padding: 2px 6px;
-      border-radius: 4px;
-      cursor: pointer;
+      font-size: 12px;
+      line-height: 1.35;
+      vertical-align: middle;
     }
-    .gs-menu-item:hover {
-      background-color: #EDF2FA;
-    }
-    .gs-toolbar-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 4px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .gs-header {
+      background: #f8f9fa;
+      border-right: 1px solid #c0c0c0;
+      border-bottom: 1px solid #c0c0c0;
       color: #444746;
-      cursor: pointer;
-      font-size: 11px;
-    }
-    .gs-toolbar-btn:hover {
-      background-color: #E1E5EA;
-    }
-    .gs-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 12px;
       font-size: 11px;
       font-weight: 500;
+      text-align: center;
+      user-select: none;
+    }
+    .gs-row-num {
+      background: #f8f9fa;
+      border-right: 1px solid #c0c0c0;
+      border-bottom: 1px solid #e2e3e3;
       color: #444746;
-      border-right: 1px solid #DADCE0;
-      white-space: nowrap;
-      cursor: pointer;
+      font-size: 11px;
+      text-align: center;
+      width: 34px;
+      min-width: 34px;
+      user-select: none;
     }
-    .gs-tab:hover {
-      background-color: #E8EAED;
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(26, 115, 232, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(26, 115, 232, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(26, 115, 232, 0); }
     }
-    .gs-tab.active {
-      background-color: #E1EFFE;
-      color: #1A73E8;
-      font-weight: 700;
-      border-bottom: 3px solid #1A73E8;
+    .pulse-ring {
+      animation: pulseRing 1.8s infinite;
+      outline: 2px solid #1a73e8;
+      outline-offset: 1px;
+      position: relative;
+      z-index: 20;
     }
+    @keyframes pulseAmber {
+      0% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.8); }
+      70% { box-shadow: 0 0 0 8px rgba(234, 179, 8, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+    }
+    .pulse-amber {
+      animation: pulseAmber 1.8s infinite;
+      outline: 2px solid #ca8a04;
+      outline-offset: 1px;
+    }
+    .menu-item:hover { background-color: #e8f0fe; }
+    .form-border td, .form-border th { border: 1px solid #111827; }
+    .thick-box { border: 2px solid #000 !important; }
+    .scrollbar-thin::-webkit-scrollbar { height: 8px; width: 8px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-[#f0f4f9] text-[#1f1f1f] min-h-screen flex flex-col">
 
-  <!-- Toast Notification Container (No alert()) -->
-  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- Google Sheets Floating Calendar Date Picker Popover -->
-  <div id="gs-calendar-popover" class="gs-calendar-popover hidden p-3">
-    <div class="flex items-center justify-between mb-2">
-      <button type="button" onclick="shiftCalendarMonth(-1)" class="w-7 h-7 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600" aria-label="Previous month">
-        <i class="fa-solid fa-chevron-left text-[11px]"></i>
-      </button>
-      <div id="gs-cal-month-label" class="text-xs font-bold text-slate-800">December 2026</div>
-      <button type="button" onclick="shiftCalendarMonth(1)" class="w-7 h-7 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600" aria-label="Next month">
-        <i class="fa-solid fa-chevron-right text-[11px]"></i>
-      </button>
-    </div>
-    <div class="grid grid-cols-7 gap-0.5 text-center text-[10px] font-semibold text-slate-500 mb-1">
-      <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
-    </div>
-    <div id="gs-cal-days-grid" class="grid grid-cols-7 gap-0.5 text-center"></div>
-    <div class="mt-2 pt-2 border-t border-slate-200 flex items-center justify-between">
-      <button type="button" onclick="selectCalendarToday()" class="text-[11px] font-semibold text-[#1A73E8] hover:bg-blue-50 px-2 py-1 rounded">Today</button>
-      <button type="button" onclick="closeCalendarPopover()" class="text-[11px] font-semibold text-slate-500 hover:bg-slate-100 px-2 py-1 rounded">Close</button>
-    </div>
-  </div>
-
-  <!-- Top Header Bar -->
-  <header class="bg-hctm-navy text-white shadow-md sticky top-0 z-40 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <!-- Mobile Sidebar Toggle -->
-        <button id="mobile-menu-btn" onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-white/10 transition" aria-label="Toggle steps menu">
-          <i class="fa-solid fa-bars text-lg"></i>
-        </button>
-        <!-- Brand Badge -->
-        <div class="w-9 h-9 rounded-lg bg-hctm-blue flex items-center justify-center shrink-0 shadow-inner border border-white/20">
-          <i class="fa-solid fa-prescription-bottle-medical text-white text-base"></i>
+  <!-- Interactive Step Navigator Header -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 flex flex-col gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <!-- Google Sheets Icon -->
+          <div class="w-8 h-8 rounded bg-[#0f9d58] flex items-center justify-center text-white shadow-sm shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14H7v-2h4v2zm0-4H7v-2h4v2zm0-4H7V7h4v2zm6 8h-4v-2h4v2zm0-4h-4v-2h4v2zm0-4h-4V7h4v2z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold text-gray-900 leading-tight">Filling in Digital TDM Form (HCTM)</h1>
+            <p class="text-[11px] text-gray-500">Interactive Step-by-Step Guide &bull; Jabatan Farmasi HCTM</p>
+          </div>
         </div>
-        <div class="truncate">
-          <h1 class="text-sm sm:text-base font-bold leading-tight truncate">HCTM Digital TDM Form & Stats Workflow Guide</h1>
-          <p class="text-[11px] text-sky-200 truncate">SOP Training Tool • HCTM/JKIK/FAR/B06 (Pin. 1/2024)</p>
+
+        <div class="flex items-center gap-2">
+          <button onclick="prevStep()" id="btnPrev" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-40 transition">
+            ← Previous
+          </button>
+          <span id="stepCounter" class="text-xs font-semibold text-gray-700 px-2">Step 1 / 9</span>
+          <button onclick="nextStep()" id="btnNext" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#1a73e8] text-white hover:bg-[#1557b0] disabled:opacity-40 transition shadow-sm">
+            Next Step →
+          </button>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <!-- Overall Progress Pill -->
-        <div class="hidden sm:flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-full text-xs font-medium">
-          <i class="fa-solid fa-circle-check text-emerald-400"></i>
-          <span id="header-progress-text">0 / 7 Done</span>
+      <!-- Progress Bar & Clickable Badges -->
+      <div class="flex flex-col gap-1.5">
+        <div class="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-[#1a73e8] transition-all duration-300" style="width: 11.1%"></div>
         </div>
-        <!-- Quick Checklist Mode Toggle -->
-        <button onclick="openChecklistModal()" class="flex items-center gap-1.5 bg-hctm-amber hover:bg-amber-600 text-hctm-navy font-semibold text-xs px-3 py-2 rounded-lg transition shadow-sm">
-          <i class="fa-solid fa-list-check"></i>
-          <span class="hidden sm:inline">Quick Checklist</span>
-        </button>
-        <!-- Reset Progress -->
-        <button onclick="resetProgress()" title="Reset Progress" class="p-2 rounded-lg bg-white/10 hover:bg-hctm-red text-white transition text-xs flex items-center gap-1.5">
-          <i class="fa-solid fa-rotate-right"></i>
-          <span class="hidden md:inline">Reset</span>
-        </button>
+        <div id="stepBadges" class="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin">
+          <!-- Populated by JS -->
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Layout -->
-  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
-
-    <!-- Left Sidebar Stepper Navigation -->
-    <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-72 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out no-print">
-      <!-- Progress Header -->
-      <div class="p-4 border-b border-slate-100 bg-slate-50/70">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Workflow Progress</span>
-          <span id="sidebar-percent" class="text-xs font-bold text-hctm-blue">0%</span>
-        </div>
-        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-          <div id="sidebar-progress-bar" class="bg-hctm-emerald h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+  <!-- Active Step Callout Banner -->
+  <div id="instructionBanner" class="bg-[#e8f0fe] border-b border-[#c2d7fa] px-4 py-2.5">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-start gap-2.5">
+        <span id="bannerBadge" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#1a73e8] text-white text-xs font-bold shrink-0 mt-0.5">1</span>
+        <div>
+          <p id="bannerTitle" class="text-sm font-semibold text-[#174ea6]">Locate & Copy the Template</p>
+          <p id="bannerDesc" class="text-xs text-[#1e3a8a]">Open Google Drive → Shared with me → TDM stats 2026, make a copy of the template so the attached Apps Script ("TDM stat") is copied with your sheet.</p>
         </div>
       </div>
-
-      <!-- Steps List -->
-      <nav id="stepper-nav" class="flex-1 overflow-y-auto p-3 space-y-1.5">
-        <!-- Populated by JavaScript -->
-      </nav>
-
-      <!-- Common Pitfalls Quick Card -->
-      <div class="p-3 border-t border-slate-200 bg-amber-50/70">
-        <div class="flex items-start gap-2">
-          <i class="fa-solid fa-triangle-exclamation text-hctm-amber mt-0.5 text-sm"></i>
-          <div>
-            <p class="text-[11px] font-bold text-amber-900 uppercase tracking-wide">Top Golden Rules</p>
-            <ul class="text-[11px] text-amber-800 mt-1 space-y-0.5 list-disc list-inside">
-              <li><strong>1 Drug = 1 Form</strong> (separate tabs)</li>
-              <li>Date format: <strong>dd/mm/yyyy</strong></li>
-              <li>Mark Col T <strong>Yellow Box</strong> before stats</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Mobile Sidebar Overlay -->
-    <div id="sidebar-overlay" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/40 z-20 hidden lg:hidden"></div>
-
-    <!-- Main Interactive Visual Workspace -->
-    <main class="flex-1 min-w-0 p-4 sm:p-6 pb-28">
-      <div id="workspace-container" class="step-fade max-w-4xl mx-auto space-y-5">
-        <!-- Dynamic Step Content Injected Here -->
-      </div>
-    </main>
-  </div>
-
-  <!-- Sticky Bottom Navigation Bar -->
-  <footer class="fixed bottom-0 left-0 right-0 lg:left-72 bg-white/95 backdrop-blur border-t border-slate-200 z-20 px-4 sm:px-6 py-3 no-print">
-    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
-      <button id="prev-btn" onclick="changeStep(-1)" class="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
-        <i class="fa-solid fa-arrow-left"></i>
-        <span>Previous</span>
-      </button>
-
-      <button id="complete-toggle-btn" onclick="toggleCurrentStepComplete()" class="flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border">
-        <i class="fa-regular fa-circle-check"></i>
-        <span>Mark Step Complete</span>
-      </button>
-
-      <button id="next-btn" onclick="changeStep(1)" class="flex items-center gap-2 px-4 py-2 rounded-lg bg-hctm-blue hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm">
-        <span>Next Step</span>
-        <i class="fa-solid fa-arrow-right"></i>
-      </button>
-    </div>
-  </footer>
-
-  <!-- ================= MODALS ================= -->
-
-  <!-- Quick Checklist Modal (9-Point SOP Checklist) -->
-  <div id="checklist-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="bg-hctm-navy text-white px-5 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <i class="fa-solid fa-list-check text-hctm-amber text-lg"></i>
-          <div>
-            <h2 class="text-base font-bold">Pre-Submission SOP Checklist</h2>
-            <p class="text-[11px] text-sky-200">9-Point Instruction Summary (Slide 2)</p>
-          </div>
-        </div>
-        <button onclick="closeChecklistModal()" class="text-white/70 hover:text-white p-1.5 rounded-lg hover:bg-white/10">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-      </div>
-      <div class="p-5 overflow-y-auto space-y-2.5" id="checklist-items-container">
-        <!-- Populated by JS -->
-      </div>
-      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 no-print">
-        <button onclick="window.print()" class="text-xs font-semibold text-hctm-blue hover:underline flex items-center gap-1.5">
-          <i class="fa-solid fa-print"></i> Print Checklist
-        </button>
-        <button onclick="closeChecklistModal()" class="px-4 py-2 bg-hctm-navy text-white text-xs font-semibold rounded-lg hover:bg-slate-800 transition">
-          Close
-        </button>
+      <div id="bannerAction" class="text-xs font-medium text-[#174ea6] bg-white/80 px-2.5 py-1 rounded-full border border-[#c2d7fa]">
+        Interactive Demo
       </div>
     </div>
   </div>
 
-  <!-- IV Vancomycin Calculator Reference Modal (Step 2) -->
-  <div id="vanco-calc-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="bg-hctm-navy text-white px-5 py-4 flex items-center justify-between">
-        <div>
-          <h2 class="text-base font-bold">IV Vancomycin Calculator for Adult Patients</h2>
-          <p class="text-[11px] text-sky-200">Quick Reference Sheet • Tab: TDM estimation Vancomycin</p>
-        </div>
-        <button onclick="closeVancoModal()" class="text-white/70 hover:text-white p-1.5 rounded-lg hover:bg-white/10">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-      </div>
-      <div class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
-        <!-- BMI Rules Table -->
-        <div>
-          <h3 class="font-bold text-hctm-navy mb-2 flex items-center gap-1.5">
-            <i class="fa-solid fa-weight-scale text-hctm-blue"></i> BMI Rules for CLCr & Weight Selection
-          </h3>
-          <div class="overflow-x-auto rounded-lg border border-slate-200">
-            <table class="w-full text-left border-collapse">
-              <thead class="bg-slate-100 text-slate-700">
-                <tr>
-                  <th class="p-2.5 border-b border-slate-200 font-semibold">BMI Category</th>
-                  <th class="p-2.5 border-b border-slate-200 font-semibold">Weight Used for CLCr</th>
-                  <th class="p-2.5 border-b border-slate-200 font-semibold">Weight Used for Vd</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200">
-                <tr>
-                  <td class="p-2.5 font-medium">&lt; 25 kg/m²</td>
-                  <td class="p-2.5"><span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded font-semibold">Actual BW</span></td>
-                  <td class="p-2.5" rowspan="2"><span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded font-semibold">Actual BW</span> (BMI &lt; 30)</td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 font-medium">25 – &lt; 30 kg/m²</td>
-                  <td class="p-2.5"><span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-semibold">IBW</span></td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 font-medium">≥ 30 kg/m²</td>
-                  <td class="p-2.5"><span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded font-semibold">AdjBW</span></td>
-                  <td class="p-2.5"><span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded font-semibold">AdjBW</span> (BMI ≥ 30)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="text-[11px] text-slate-500 mt-1.5 italic">*Adjust SrCr to 88.4 µmol/L if &lt; 88.4 µmol/L (for elderly/low muscle mass as per calculator note).</p>
-        </div>
-
-        <!-- Vd Selection -->
-        <div class="grid sm:grid-cols-2 gap-3">
-          <div class="bg-yellow-50 border border-yellow-300 rounded-xl p-3.5">
-            <h4 class="font-bold text-yellow-900 mb-2">Chosen Vd (L/kg) Guide</h4>
-            <ul class="space-y-1.5 text-yellow-800">
-              <li class="flex justify-between"><span>Normal hydration:</span> <strong>0.7 L/kg</strong></li>
-              <li class="flex justify-between"><span>Dehydrated (BUN:SrCr &gt; 20:1):</span> <strong>0.55 L/kg</strong></li>
-              <li class="flex justify-between"><span>Overhydrated (BUN:SrCr &lt; 10:1):</span> <strong>0.8 L/kg</strong></li>
-            </ul>
-          </div>
-          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5">
-            <h4 class="font-bold text-rose-900 mb-2">Target Concentration Reference</h4>
-            <ul class="space-y-1.5 text-rose-800">
-              <li class="flex justify-between"><span>Post (Peak):</span> <strong>25–40 mg/L</strong> <span class="text-[10px]">(17.2–27.6 µmol/L)</span></li>
-              <li class="flex justify-between"><span>Pre (Trough):</span> <strong>15–20 mg/L</strong> <span class="text-[10px]">(10.3–13.8 µmol/L)</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
-        <button onclick="closeVancoModal()" class="px-4 py-2 bg-hctm-blue text-white text-xs font-semibold rounded-lg hover:bg-sky-700 transition">Got It</button>
-      </div>
+  <!-- Main Workspace Area -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto p-2 sm:p-4 flex flex-col">
+    <div id="workspaceContainer" class="flex-1 bg-white rounded-xl border border-gray-300 shadow-sm overflow-hidden flex flex-col min-h-[600px]">
+      <!-- Dynamic Step Content Rendered Here -->
     </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-[#202124] text-white px-4 py-2.5 rounded-lg shadow-xl text-xs font-medium">
+    <span id="toastIcon">✓</span>
+    <span id="toastMsg">Action completed</span>
   </div>
 
-  <!-- Vancomycin Stewardship Google Form Modal (Step 6) -->
-  <div id="vanco-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
-    <div class="bg-[#FDF2D0] rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden border border-amber-200">
-      <div class="bg-hctm-amber h-3 w-full"></div>
-      <div class="p-5 overflow-y-auto space-y-3">
-        <div class="bg-white rounded-xl p-4 border border-amber-200 shadow-sm flex items-start justify-between gap-2">
-          <div>
-            <h2 class="text-lg font-bold text-slate-900">TDM_Vanco Stewardship 2026</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Preview of Google Form opened via <strong>Master_Consolidated &gt; Open Form</strong></p>
-            <p class="text-[11px] text-hctm-red mt-1 font-medium">* Indicates required question</p>
-          </div>
-          <button onclick="closeVancoFormModal()" class="text-slate-400 hover:text-slate-700 p-1">
-            <i class="fa-solid fa-xmark text-lg"></i>
-          </button>
-        </div>
-
-        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-          <label class="block text-xs font-semibold text-slate-700 mb-2">Email <span class="text-hctm-red">*</span></label>
-          <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-            <input type="checkbox" checked class="rounded border-slate-300 text-hctm-blue focus:ring-hctm-blue" />
-            <span>Record <strong>lydiagan@hctm.ukm.edu.my</strong> as the email to be included with my response</span>
-          </label>
-        </div>
-
-        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-          <label class="block text-xs font-semibold text-slate-700 mb-2">month <span class="text-hctm-red">*</span></label>
-          <select class="w-full sm:w-48 border border-slate-300 rounded-lg px-3 py-1.5 text-xs focus:ring-2 focus:ring-hctm-amber outline-none">
-            <option>Choose</option>
-            <option selected>Disember</option>
-            <option>November</option>
-            <option>Oktober</option>
-          </select>
-        </div>
-
-        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-          <label class="block text-xs font-semibold text-slate-700 mb-1">NAME</label>
-          <input type="text" id="vanco-modal-name" value="Rosnani Mohd Noor" class="w-full border-b border-slate-300 py-1 text-xs focus:border-hctm-amber outline-none" />
-        </div>
-
-        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-          <label class="block text-xs font-semibold text-slate-700 mb-2">RN</label>
-          <div class="flex flex-col gap-1.5 text-xs">
-            <label class="flex items-center gap-2"><input type="radio" name="rn_prefix" value="M" /> M</label>
-            <label class="flex items-center gap-2"><input type="radio" name="rn_prefix" value="N" checked /> N</label>
-            <label class="flex items-center gap-2"><input type="radio" name="rn_prefix" value="Q" /> Q</label>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-          <label class="block text-xs font-semibold text-slate-700 mb-1">RN (number) <span class="text-hctm-red">*</span></label>
-          <input type="text" id="vanco-modal-rn" value="928013" class="w-full border-b border-slate-300 py-1 text-xs focus:border-hctm-amber outline-none" />
-        </div>
-
-        <div class="flex justify-end gap-2 pt-1">
-          <button onclick="closeVancoFormModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-white rounded-lg transition">Close Preview</button>
-          <button onclick="closeVancoFormModal(); showToast('Simulation: Vancomycin Stewardship Form submitted!', 'success')" class="px-4 py-2 text-xs font-semibold bg-hctm-amber hover:bg-amber-600 text-hctm-navy rounded-lg transition shadow-sm">Simulate Submit</button>
-        </div>
-      </div>
-    </div>
+  <!-- Global Modal Overlay (Used for Copy Document, Authorisation, Drive Picker, Google Form) -->
+  <div id="modalOverlay" class="fixed inset-0 bg-black/40 z-50 hidden items-center justify-center p-4">
+    <div id="modalContent" class="bg-white rounded-xl shadow-2xl max-w-lg w-full overflow-hidden"></div>
   </div>
 
-  <!-- Copy Document Modal (Step 1 Simulation) -->
-  <div id="copy-doc-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-800">Copy document</h3>
-        <button onclick="closeCopyDocModal()" class="text-slate-400 hover:text-slate-600">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <div class="p-5 space-y-4">
-        <div>
-          <label class="block text-[11px] font-semibold text-hctm-blue mb-1">Name *</label>
-          <input type="text" value="Copy of TDM ISO Form clerking 2026 template" class="w-full border-2 border-hctm-blue rounded-lg px-3 py-2 text-xs font-medium outline-none" />
-        </div>
-        <div>
-          <p class="text-[11px] font-semibold text-slate-600 mb-1.5">Attached Apps Script file</p>
-          <span class="inline-flex items-center gap-1.5 border border-slate-300 rounded-full px-3 py-1 text-xs font-medium text-slate-700">
-            <i class="fa-solid fa-code text-hctm-blue"></i> TDM stat
-          </span>
-        </div>
-        <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 flex items-start gap-2.5 text-xs text-amber-900">
-          <i class="fa-solid fa-triangle-exclamation text-hctm-amber mt-0.5"></i>
-          <p>Apps Script file and functionality will also be copied; please review the attached script.</p>
-        </div>
-        <div>
-          <p class="text-[11px] font-semibold text-slate-600 mb-1">Folder</p>
-          <div class="inline-flex items-center gap-2 border border-slate-300 rounded-full px-3 py-1 text-xs font-medium text-slate-700">
-            <i class="fa-regular fa-folder text-slate-500"></i> TDM stats 2026
-          </div>
-          <p class="text-[10px] text-slate-400 mt-1">Copy will be created in a shared folder</p>
-        </div>
-      </div>
-      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
-        <button onclick="closeCopyDocModal()" class="px-4 py-1.5 text-xs font-semibold text-hctm-blue hover:bg-sky-50 rounded-full transition">Cancel</button>
-        <button onclick="confirmCopyDoc()" class="px-4 py-1.5 text-xs font-semibold bg-hctm-blue hover:bg-sky-700 text-white rounded-full transition shadow-sm">Make a copy</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= APPLICATION SCRIPT ================= -->
   <script>
-    // ---------- State Management ----------
-    const STEPS = [
-      { id: 1, title: 'Locate & Copy Template', short: 'Template Copy', icon: 'fa-folder-open' },
-      { id: 2, title: 'Fill Digital TDM Form', short: 'Fill Form (1 Drug)', icon: 'fa-file-medical' },
-      { id: 3, title: 'Mark Yellow Helper Box', short: 'Col T Yellow Box', icon: 'fa-square-check' },
-      { id: 4, title: 'Copy & Paste Sheet ID', short: 'Sheet ID Lab', icon: 'fa-link' },
-      { id: 5, title: 'Run Apps Script & Auth', short: 'Run TDM Stat', icon: 'fa-play' },
-      { id: 6, title: 'Master_Consolidated & Vanco Form', short: 'Verify & Vanco', icon: 'fa-table' },
-      { id: 7, title: 'Transfer Tab & View Stats', short: 'Copy to Master', icon: 'fa-chart-column' }
+    const TOTAL_STEPS = 9;
+    let currentStep = 1;
+
+    const stepsMeta = [
+      { id: 1, short: "1. Drive & Copy", title: "Locate & Copy the Template (Google Drive)", desc: "Navigate to Shared with me > TDM stats 2026. Click 'Make a copy' on TEMPLATE 2027 Ward TDM ISO Form — the attached Apps Script file ('TDM stat') will copy automatically." },
+      { id: 2, short: "2. Vanco Calc", title: "Fill in Vancomycin Estimation Calculator", desc: "Use the 'TDM estimation Vancomycin' tab to calculate CLCR, IBW, BMI, Vd, and practical dosing. Edit the cyan inputs to watch all PK values recalculate live!" },
+      { id: 3, short: "3. Fill TDM Form", title: "Fill in the Digital TDM ISO Form (1 Drug = 1 Form)", desc: "Every field in the HCTM/JKIK/FAR/B06 form is editable! Use the dropdown calendar pickers for dates (stored strictly as dd/mm/yyyy) and click 'Vanco steward form' in Column T when ready." },
+      { id: 4, short: "4. Vanco Steward Form", title: "Fill in TDM_Vanco Stewardship 2026 Form (Before Apps Script)", desc: "Complete this Google Form for Vancomycin cases BEFORE running the Apps Script. Use 'Auto-Fill from TDM Form' to pull your live patient data from Step 3!" },
+      { id: 5, short: "5. Apps Script & ID", title: "Open Extensions → Apps Script & Paste Sheet ID", desc: "Click 'Extensions' → 'Apps Script' in the menu bar. Copy the Sheet ID from the URL bar between '/d/' and '/edit' and paste it into line 3 of TDM stat.gs." },
+      { id: 6, short: "6. Run & Auth", title: "Run Script & Grant Authorisation", desc: "Click '▶ Run', review permissions in the Authorisation modal, click 'Continue' on Google's consent screen, and watch the Execution log consolidate your patient & Vanco Stewardship data." },
+      { id: 7, short: "7. Master & Yellow Box", title: "Review Master_Consolidated & Confirm Yellow Box", desc: "Verify your edited patient row appears in Master_Consolidated with the right date, ward, drug, and status. Ensure the right-side yellow box is set to 'Yes' and the correct Month of stat." },
+      { id: 8, short: "8. Copy Tab", title: "Transfer Tab: Copy to → Existing spreadsheet", desc: "Click the patient sheet tab dropdown at the bottom, choose 'Copy to' → 'Existing spreadsheet', and select '2026 Master TDM stat with ISO Form clerking'." },
+      { id: 9, short: "9. Stats Dashboard", title: "Final Master Stats Dashboard (Monthly_Summary & Print)", desc: "Inspect the auto-updated Monthly_Summary table (=QUERY) and SVG bar charts (Bilangan Kes Mengikut Jenis Ubat & Bilangan Pesakit Mengikut Disiplin)." }
     ];
 
-    const CHECKLIST_ITEMS = [
-      '1. Fill the digital TDM form accordingly (1 Drug = 1 Form / separate tabs).',
-      '2. Ensure ALL dates are stated strictly as dd/mm/yyyy (e.g., 10/12/2026).',
-      '3. Remember: If dates are not in dd/mm/yyyy format, the stat will NOT be captured.',
-      '4. When ready, click "Extensions" → "Apps Script" in Google Sheets.',
-      '5. Make sure const spreadsheetId in Line 3 matches YOUR sheet ID.',
-      '6. Click Run in Apps Script and WAIT until execution finishes.',
-      '7. Before transferring, click Column T (right side yellow box) and choose "Yes" and "Month of stat".',
-      '8. To transfer for stats: click the patient tab arrow → "Copy to" → "Existing spreadsheet".',
-      '9. For Vancomycin cases: check "Master_Consolidated" → "Open Form" or the link in your TDM sheet.'
-    ];
+    const WARDS = ['Med 7', 'Med 1', 'Med 2', 'Med 3', 'CCU', 'CRW', 'HDW', 'GICU', 'Surg 6', 'Surg 8', 'Ortho M', 'Ortho F', 'Virtual', 'Warga', 'Trauma', 'Onco'];
+    const DRUGS = ['Vancomycin', 'Gentamicin', 'Phenytoin', 'Digoxin', 'Sodium Valproate', 'Carbamazepine', 'Theophylline'];
+    const MONTHS = ['Januari','Februari','March','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
 
-    const SAMPLE_SHEET_ID = '1_Y6IXAjBo8aajk_kca5A6x5IroSaZbyGHrCNhmoNOp4';
+    // Date Helpers: strictly dd/mm/yyyy <-> yyyy-mm-dd for HTML date picker
+    function ddmmyyyyToISO(val) {
+      if (!val || !/^\d{2}\/\d{2}\/\d{4}$/.test(val.trim())) return '';
+      const [d, m, y] = val.trim().split('/');
+      return `${y}-${m}-${d}`;
+    }
+    function isoToDDMMYYYY(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+    function validateDateDDMMYYYY(val) {
+      const regex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
+      return regex.test((val || '').trim());
+    }
 
-    let state = {
-      currentStep: 1,
-      completedSteps: new Set(),
-      // Step 2 Form Practice (Realistic Google Sheets cells)
-      headerDate: '10/12/2026',
-      samplingDate: '10/12/2026',
-      samplingDate2: '11/12/2026',
-      activeCellRef: 'C15',
-      activeCellVal: '10/12/2026',
-      // Calendar Popover State
-      calTargetKey: null, // 'headerDate' | 'samplingDate' | 'samplingDate2'
-      calViewYear: 2026,
-      calViewMonth: 11, // 0-indexed (11 = December)
-      // Step 3 Yellow Box
-      t6Status: '',
-      t7Month: 'Disember',
-      // Step 4 Sheet ID Lab
-      pastedSheetId: '',
-      // Step 5 Script Run State
-      scriptStage: 'idle', // idle | auth_prompt | oauth | running | done
-      // Step 6 Filter
-      filterVancoOnly: false,
-      // Step 7 Tab Copy State
-      tabCopyStage: 'menu' // menu | picker | charts
+    // Persistent State across all 9 steps
+    const state = {
+      calc: { age: 67, weight: 80, height: 172, srcr: 93, gender: 'Male', urea: 3.1, vdFactor: 0.7, infTime: 1, realTau: 6, practDose: 1000, practTau: 12 },
+      form: {
+        name: 'CHOO, YEE YOON',
+        initials: 'Lydia',
+        rn: 'M742043',
+        drug: 'Vancomycin',
+        age: '69',
+        date: '10/12/2026',
+        gender: 'P / F',
+        ward: 'Med 7',
+        weight: '50kg',
+        diagnosis: 'Presumed CRBSI',
+        transferred: 'No yet',
+        month: 'Disember',
+        sampling: [
+          { date: '10/12/2026', drug: 'Vancomycin', dose: '1250mg stat', time: '08:00', peak: '-', pTime: '-', random: '-', rTime: '-', trough: '7.1', tTime: '19:30' },
+          { date: '11/12/2026', drug: 'Vancomycin', dose: '500mg bd', time: '08:00', peak: '-', pTime: '-', random: '-', rTime: '-', trough: '-', tTime: '-' },
+          { date: '', drug: '-', dose: '-', time: '-', peak: '-', pTime: '-', random: '-', rTime: '-', trough: '-', tTime: '-' }
+        ]
+      },
+      steward: {
+        emailChecked: true,
+        month: 'Disember',
+        name: '',
+        rnPrefix: 'M',
+        rnNumber: '',
+        ward: 'Med 7',
+        startDate: '',
+        diagnosis: '',
+        submitted: false,
+        submittedAt: ''
+      },
+      sheetIdInput: 'PASTE_YOUR_SHEET_ID_HERE',
+      sheetIdPasted: false,
+      scriptExecuted: false,
+      tabCopied: false,
+      dashboardView: 'summary' // 'summary' or 'print'
     };
 
-    // ---------- Google Sheets Formula Bar & Calendar Picker ----------
-    function setActiveCell(ref, val) {
-      state.activeCellRef = ref;
-      state.activeCellVal = val;
-      const refEl = document.getElementById('gs-formula-ref');
-      const valEl = document.getElementById('gs-formula-val');
-      if (refEl) refEl.textContent = ref;
-      if (valEl) valEl.textContent = val;
+    const REAL_SHEET_ID = '1_Y6IXAjBo8aajk_kca5A6x5IroSaZbyGHrCNhmoNOp4';
+
+    function showToast(msg, icon = '✓') {
+      const t = document.getElementById('toast');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        t.classList.add('hidden');
+        t.classList.remove('flex');
+      }, 3200);
     }
 
-    function openCalendarPopover(event, targetKey, cellRef) {
-      event.stopPropagation();
-      state.calTargetKey = targetKey;
-      const currentVal = state[targetKey] || '10/12/2026';
-      setActiveCell(cellRef, currentVal);
-
-      // Parse dd/mm/yyyy to focus calendar month/year
-      const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(currentVal.trim());
-      if (match) {
-        state.calViewMonth = Math.max(0, Math.min(11, parseInt(match[2], 10) - 1));
-        state.calViewYear = parseInt(match[3], 10);
-      } else {
-        state.calViewMonth = 11;
-        state.calViewYear = 2026;
-      }
-
-      renderCalendarGrid();
-
-      const popover = document.getElementById('gs-calendar-popover');
-      const rect = event.currentTarget.getBoundingClientRect();
-      popover.classList.remove('hidden');
-
-      const popWidth = 248;
-      const popHeight = 265;
-      let left = rect.left;
-      let top = rect.bottom + 4;
-      if (left + popWidth > window.innerWidth - 12) {
-        left = window.innerWidth - popWidth - 12;
-      }
-      if (top + popHeight > window.innerHeight - 12) {
-        top = Math.max(12, rect.top - popHeight - 4);
-      }
-      popover.style.left = `${Math.max(8, left)}px`;
-      popover.style.top = `${top}px`;
+    function openModal(html) {
+      const overlay = document.getElementById('modalOverlay');
+      document.getElementById('modalContent').innerHTML = html;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+    function closeModal() {
+      const overlay = document.getElementById('modalOverlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
     }
 
-    function closeCalendarPopover() {
-      const popover = document.getElementById('gs-calendar-popover');
-      if (popover) popover.classList.add('hidden');
-    }
-
-    function shiftCalendarMonth(delta) {
-      state.calViewMonth += delta;
-      if (state.calViewMonth < 0) {
-        state.calViewMonth = 11;
-        state.calViewYear -= 1;
-      } else if (state.calViewMonth > 11) {
-        state.calViewMonth = 0;
-        state.calViewYear += 1;
-      }
-      renderCalendarGrid();
-    }
-
-    function renderCalendarGrid() {
-      const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-      document.getElementById('gs-cal-month-label').textContent = `${monthNames[state.calViewMonth]} ${state.calViewYear}`;
-
-      const firstDay = new Date(state.calViewYear, state.calViewMonth, 1).getDay();
-      const daysInMonth = new Date(state.calViewYear, state.calViewMonth + 1, 0).getDate();
-      const selectedStr = state.calTargetKey ? (state[state.calTargetKey] || '') : '';
-
-      const grid = document.getElementById('gs-cal-days-grid');
-      let html = '';
-      for (let i = 0; i < firstDay; i++) {
-        html += `<span class="w-[30px] h-[30px]"></span>`;
-      }
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dd = String(d).padStart(2, '0');
-        const mm = String(state.calViewMonth + 1).padStart(2, '0');
-        const formatted = `${dd}/${mm}/${state.calViewYear}`;
-        const isSelected = formatted === selectedStr.trim();
-        const isToday = (d === 28 && state.calViewMonth === 11 && state.calViewYear === 2026);
-        html += `<button type="button" onclick="pickCalendarDate('${formatted}')" class="gs-cal-day ${isSelected ? 'selected' : ''} ${isToday && !isSelected ? 'today' : ''}">${d}</button>`;
-      }
-      grid.innerHTML = html;
-    }
-
-    function pickCalendarDate(formatted) {
-      if (!state.calTargetKey) return;
-      state[state.calTargetKey] = formatted;
-      if (state.calTargetKey === 'samplingDate') {
-        const input = document.getElementById('sampling-date-input');
-        if (input) input.value = formatted;
-        validateDateInput(formatted);
-        setActiveCell('C15', formatted);
-      } else if (state.calTargetKey === 'headerDate') {
-        const el = document.getElementById('header-date-cell');
-        if (el) el.textContent = formatted;
-        setActiveCell('M10', formatted);
-      } else if (state.calTargetKey === 'samplingDate2') {
-        const el = document.getElementById('sampling-date2-cell');
-        if (el) el.textContent = formatted;
-        setActiveCell('D15', formatted);
-      }
-      closeCalendarPopover();
-      showToast(`Date set to ${formatted} (dd/mm/yyyy)`, 'success');
-    }
-
-    function selectCalendarToday() {
-      pickCalendarDate('28/12/2026');
-    }
-
-    document.addEventListener('click', function(e) {
-      const pop = document.getElementById('gs-calendar-popover');
-      if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target)) {
-        closeCalendarPopover();
-      }
-    });
-
-    // ---------- Utility Functions ----------
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const colors = {
-        success: 'bg-hctm-emerald text-white',
-        error: 'bg-hctm-red text-white',
-        warning: 'bg-hctm-amber text-hctm-navy',
-        info: 'bg-hctm-navy text-white'
-      };
-      const icons = {
-        success: 'fa-circle-check',
-        error: 'fa-circle-xmark',
-        warning: 'fa-triangle-exclamation',
-        info: 'fa-circle-info'
-      };
-      toast.className = `${colors[type]} px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 pointer-events-auto transform transition-all duration-300`;
-      toast.innerHTML = `<i class="fa-solid ${icons[type]}"></i><span>${message}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateX(20px)';
-        setTimeout(() => toast.remove(), 300);
-      }, 3000);
-    }
-
-    function copyTextFallback(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Sheet ID copied to clipboard!', 'success');
-      } catch (err) {
-        showToast('Unable to copy automatically — please select and copy.', 'warning');
-      }
-      document.body.removeChild(textarea);
-    }
-
-    function toggleMobileSidebar() {
-      const sidebar = document.getElementById('sidebar');
-      const overlay = document.getElementById('sidebar-overlay');
-      sidebar.classList.toggle('-translate-x-full');
-      overlay.classList.toggle('hidden');
-    }
-
-    // ---------- Progress & Navigation ----------
-    function updateProgressUI() {
-      const count = state.completedSteps.size;
-      const pct = Math.round((count / STEPS.length) * 100);
-      document.getElementById('header-progress-text').textContent = `${count} / ${STEPS.length} Done`;
-      document.getElementById('sidebar-percent').textContent = `${pct}%`;
-      document.getElementById('sidebar-progress-bar').style.width = `${pct}%`;
-
-      // Update Sidebar Stepper
-      const nav = document.getElementById('stepper-nav');
-      nav.innerHTML = STEPS.map(step => {
-        const isActive = step.id === state.currentStep;
-        const isDone = state.completedSteps.has(step.id);
-        let btnClass = 'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition ';
-        if (isActive) {
-          btnClass += 'bg-hctm-light text-hctm-navy border border-hctm-blue/30 font-semibold shadow-sm';
-        } else if (isDone) {
-          btnClass += 'bg-emerald-50/60 text-slate-700 hover:bg-emerald-50';
-        } else {
-          btnClass += 'text-slate-600 hover:bg-slate-50';
-        }
-
-        const badge = isDone
-          ? `<span class="w-6 h-6 rounded-full bg-hctm-emerald text-white flex items-center justify-center text-[11px] shrink-0"><i class="fa-solid fa-check"></i></span>`
-          : `<span class="w-6 h-6 rounded-full ${isActive ? 'bg-hctm-blue text-white' : 'bg-slate-200 text-slate-600'} flex items-center justify-center text-[11px] font-bold shrink-0">${step.id}</span>`;
-
-        return `
-          <button onclick="goToStep(${step.id})" class="${btnClass}">
-            ${badge}
-            <div class="min-w-0 flex-1">
-              <p class="text-xs truncate">${step.short}</p>
-              <p class="text-[10px] ${isActive ? 'text-hctm-blue' : 'text-slate-400'} truncate">Step ${step.id} of ${STEPS.length}</p>
-            </div>
-            ${isActive ? '<i class="fa-solid fa-chevron-right text-[10px] text-hctm-blue"></i>' : ''}
-          </button>
-        `;
+    function renderBadges() {
+      const container = document.getElementById('stepBadges');
+      container.innerHTML = stepsMeta.map(s => {
+        const active = s.id === currentStep;
+        const done = s.id < currentStep || (s.id === 4 && state.steward.submitted) || (s.id === 6 && state.scriptExecuted) || (s.id === 8 && state.tabCopied);
+        const cls = active
+          ? 'bg-[#1a73e8] text-white border-[#1a73e8] shadow-sm'
+          : done
+          ? 'bg-[#e6f4ea] text-[#137333] border-[#ceead6]'
+          : 'bg-gray-50 text-gray-600 border-gray-200 hover:bg-gray-100';
+        return `<button onclick="goToStep(${s.id})" class="px-2.5 py-1 rounded-full text-[11px] font-medium border whitespace-nowrap transition ${cls}">${done && !active ? '✓ ' : ''}${s.short}</button>`;
       }).join('');
-
-      // Update Bottom Buttons
-      document.getElementById('prev-btn').disabled = state.currentStep === 1;
-      const nextBtn = document.getElementById('next-btn');
-      if (state.currentStep === STEPS.length) {
-        nextBtn.innerHTML = '<span>Finish</span><i class="fa-solid fa-flag-checkered"></i>';
-      } else {
-        nextBtn.innerHTML = '<span>Next Step</span><i class="fa-solid fa-arrow-right"></i>';
-      }
-
-      const compBtn = document.getElementById('complete-toggle-btn');
-      if (state.completedSteps.has(state.currentStep)) {
-        compBtn.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border bg-hctm-emerald border-hctm-emerald text-white shadow-sm';
-        compBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>Completed</span>';
-      } else {
-        compBtn.className = 'flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition border border-emerald-300 text-emerald-700 bg-emerald-50 hover:bg-emerald-100';
-        compBtn.innerHTML = '<i class="fa-regular fa-circle-check"></i><span>Mark Step Complete</span>';
-      }
     }
 
-    function goToStep(stepId) {
-      state.currentStep = stepId;
-      renderStep();
-      updateProgressUI();
-      // Close mobile sidebar if open
-      const sidebar = document.getElementById('sidebar');
-      if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
-        toggleMobileSidebar();
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    function goToStep(step) {
+      currentStep = Math.max(1, Math.min(TOTAL_STEPS, step));
+      document.getElementById('btnPrev').disabled = currentStep === 1;
+      document.getElementById('btnNext').disabled = currentStep === TOTAL_STEPS;
+      document.getElementById('stepCounter').textContent = `Step ${currentStep} / ${TOTAL_STEPS}`;
+      document.getElementById('progressBar').style.width = `${(currentStep / TOTAL_STEPS) * 100}%`;
 
-    function changeStep(delta) {
-      const target = state.currentStep + delta;
-      if (target >= 1 && target <= STEPS.length) {
-        goToStep(target);
-      } else if (target > STEPS.length) {
-        state.completedSteps.add(7);
-        updateProgressUI();
-        showToast('Congratulations! You have completed all 7 workflow steps.', 'success');
-        openChecklistModal();
-      }
-    }
+      const meta = stepsMeta[currentStep - 1];
+      document.getElementById('bannerBadge').textContent = meta.id;
+      document.getElementById('bannerTitle').textContent = meta.title;
+      document.getElementById('bannerDesc').textContent = meta.desc;
 
-    function toggleCurrentStepComplete() {
-      if (state.completedSteps.has(state.currentStep)) {
-        state.completedSteps.delete(state.currentStep);
-      } else {
-        state.completedSteps.add(state.currentStep);
-        showToast(`Step ${state.currentStep} marked as complete!`, 'success');
-      }
-      updateProgressUI();
+      renderBadges();
+      renderWorkspace();
     }
+    function nextStep() { goToStep(currentStep + 1); }
+    function prevStep() { goToStep(currentStep - 1); }
 
-    function resetProgress() {
-      state.completedSteps.clear();
-      state.currentStep = 1;
-      state.scriptStage = 'idle';
-      state.tabCopyStage = 'menu';
-      state.pastedSheetId = '';
-      state.t6Status = '';
-      state.t7Month = 'Disember';
-      state.samplingDate = '10/12/2026';
-      renderStep();
-      updateProgressUI();
-      showToast('Progress and practice fields reset.', 'info');
-    }
-
-    // ---------- Modals ----------
-    function openChecklistModal() {
-      const container = document.getElementById('checklist-items-container');
-      container.innerHTML = CHECKLIST_ITEMS.map((item, idx) => `
-        <label class="flex items-start gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
-          <input type="checkbox" class="mt-0.5 rounded border-slate-300 text-hctm-emerald focus:ring-hctm-emerald w-4 h-4 shrink-0" />
-          <span class="text-xs sm:text-sm text-slate-700 leading-snug">${item}</span>
-        </label>
-      `).join('');
-      const modal = document.getElementById('checklist-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-    function closeChecklistModal() {
-      const modal = document.getElementById('checklist-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function openVancoModal() {
-      const modal = document.getElementById('vanco-calc-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-    function closeVancoModal() {
-      const modal = document.getElementById('vanco-calc-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function openVancoFormModal(name = 'Rosnani Mohd Noor', rn = '928013') {
-      document.getElementById('vanco-modal-name').value = name;
-      document.getElementById('vanco-modal-rn').value = rn;
-      const modal = document.getElementById('vanco-form-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-    function closeVancoFormModal() {
-      const modal = document.getElementById('vanco-form-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function openCopyDocModal() {
-      const modal = document.getElementById('copy-doc-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-    function closeCopyDocModal() {
-      const modal = document.getElementById('copy-doc-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-    function confirmCopyDoc() {
-      closeCopyDocModal();
-      state.completedSteps.add(1);
-      updateProgressUI();
-      showToast('Template copied with attached "TDM stat" Apps Script!', 'success');
-    }
-
-    // ---------- Validators ----------
-    function validateDateInput(val) {
-      state.samplingDate = val;
-      const regex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
-      const feedbackEl = document.getElementById('date-validator-feedback');
-      const inputEl = document.getElementById('sampling-date-input');
-      if (!feedbackEl || !inputEl) return;
-
-      if (regex.test(val.trim())) {
-        inputEl.className = 'w-full text-center font-mono text-xs font-bold py-1.5 px-2 rounded border-2 border-hctm-emerald bg-emerald-50 text-emerald-900 outline-none';
-        feedbackEl.className = 'mt-2 flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-lg';
-        feedbackEl.innerHTML = '<i class="fa-solid fa-circle-check text-hctm-emerald"></i><span>Valid <strong>dd/mm/yyyy</strong> format — ready for stats capture!</span>';
-      } else {
-        inputEl.className = 'w-full text-center font-mono text-xs font-bold py-1.5 px-2 rounded border-2 border-hctm-red bg-red-50 text-red-900 outline-none';
-        feedbackEl.className = 'mt-2 flex items-center gap-2 text-xs font-semibold text-red-700 bg-red-50 border border-red-200 px-3 py-2 rounded-lg';
-        feedbackEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-hctm-red"></i><span>Invalid Format! Use <strong>dd/mm/yyyy</strong> (e.g. 10/12/2026) or script will NOT capture this stat.</span>';
-      }
-    }
-
-    function validatePastedId(val) {
-      state.pastedSheetId = val;
-      const trimmed = val.trim();
-      const feedback = document.getElementById('sheet-id-feedback');
-      if (!feedback) return;
-
-      if (!trimmed) {
-        feedback.className = 'text-xs text-slate-500 mt-2';
-        feedback.innerHTML = 'Tip: Click the highlighted Sheet ID in the URL bar above to copy it, then paste it into Line 3.';
-      } else if (trimmed === SAMPLE_SHEET_ID) {
-        feedback.className = 'mt-2 flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-lg';
-        feedback.innerHTML = '<i class="fa-solid fa-circle-check text-hctm-emerald"></i><span>Perfect! Valid Sheet ID pasted without extra slashes.</span>';
-        state.completedSteps.add(4);
-        updateProgressUI();
-      } else if (trimmed.includes('/') || trimmed.includes('http')) {
-        feedback.className = 'mt-2 flex items-center gap-2 text-xs font-semibold text-red-700 bg-red-50 border border-red-200 px-3 py-2 rounded-lg';
-        feedback.innerHTML = '<i class="fa-solid fa-circle-xmark text-hctm-red"></i><span>Oops! Paste ONLY the ID between <code>/d/</code> and <code>/edit</code> without slashes or full URL.</span>';
-      } else {
-        feedback.className = 'mt-2 flex items-center gap-2 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-2 rounded-lg';
-        feedback.innerHTML = '<i class="fa-solid fa-circle-info text-hctm-amber"></i><span>Check characters — expected: <code class="font-mono">' + SAMPLE_SHEET_ID + '</code></span>';
-      }
-    }
-
-    // ---------- Step Renderers ----------
-    function renderStep() {
-      const container = document.getElementById('workspace-container');
-      container.classList.remove('step-fade');
-      void container.offsetWidth; // trigger reflow
-      container.classList.add('step-fade');
-
-      switch (state.currentStep) {
-        case 1: container.innerHTML = renderStep1(); break;
-        case 2:
-          container.innerHTML = renderStep2();
-          validateDateInput(state.samplingDate);
-          break;
-        case 3: container.innerHTML = renderStep3(); break;
-        case 4:
-          container.innerHTML = renderStep4();
-          validatePastedId(state.pastedSheetId);
-          break;
-        case 5: container.innerHTML = renderStep5(); break;
-        case 6: container.innerHTML = renderStep6(); break;
-        case 7: container.innerHTML = renderStep7(); break;
-      }
-    }
-
-    function stepHeader(num, title, subtitle) {
+    function sheetsTopChrome(title, highlightExt = false) {
       return `
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-hctm-blue bg-hctm-light px-2.5 py-1 rounded-full mb-1.5">
-              Step ${num} of 7
-            </span>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-hctm-navy">${title}</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1">${subtitle}</p>
-          </div>
-        </div>
-      `;
-    }
-
-    // STEP 1: Locate & Copy the Template
-    function renderStep1() {
-      return `
-        ${stepHeader(1, 'Locate & Copy the Template', 'Find the official 2026 TDM templates in Google Drive and make your own ward copy with the attached Apps Script.')}
-
-        <!-- Google Drive Mockup -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="bg-slate-50 border-b border-slate-200 px-4 py-3 flex items-center justify-between flex-wrap gap-2">
-            <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700">
-              <i class="fa-brands fa-google-drive text-hctm-blue text-lg"></i>
-              <span>Shared with me</span>
-              <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
-              <span class="font-bold text-slate-900">TDM stats 2026</span>
-            </div>
-            <button onclick="openCopyDocModal()" class="inline-flex items-center gap-1.5 bg-hctm-blue hover:bg-sky-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition shadow-sm">
-              <i class="fa-regular fa-copy"></i> Practice: File &gt; Make a copy
-            </button>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-slate-50/50 text-slate-500 border-b border-slate-200">
-                <tr>
-                  <th class="px-4 py-2.5 font-semibold">Name</th>
-                  <th class="px-4 py-2.5 font-semibold hidden sm:table-cell">Owner</th>
-                  <th class="px-4 py-2.5 font-semibold hidden md:table-cell">Date modified</th>
-                  <th class="px-4 py-2.5 font-semibold text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                <tr class="hover:bg-slate-50">
-                  <td class="px-4 py-2.5 flex items-center gap-2.5">
-                    <i class="fa-solid fa-file-excel text-emerald-600 text-base"></i>
-                    <span class="text-slate-700">11. TDM STATS NOVEMBER 2026</span>
-                  </td>
-                  <td class="px-4 py-2.5 text-slate-500 hidden sm:table-cell">me</td>
-                  <td class="px-4 py-2.5 text-slate-500 hidden md:table-cell">07:46 me</td>
-                  <td class="px-4 py-2.5 text-right"><span class="text-[11px] text-slate-400">Monthly Stats</span></td>
-                </tr>
-                <tr class="bg-sky-50/70 hover:bg-sky-50">
-                  <td class="px-4 py-3 flex items-center gap-2.5">
-                    <i class="fa-solid fa-file-excel text-emerald-600 text-base"></i>
-                    <span class="font-bold text-hctm-navy">TDM ISO Form clerking 2026 template</span>
-                    <span class="bg-hctm-amber/20 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">USE THIS</span>
-                  </td>
-                  <td class="px-4 py-3 text-slate-500 hidden sm:table-cell">me</td>
-                  <td class="px-4 py-3 text-slate-500 hidden md:table-cell">8 Dec me</td>
-                  <td class="px-4 py-3 text-right">
-                    <button onclick="openCopyDocModal()" class="text-hctm-blue hover:underline font-semibold text-xs">Make a copy</button>
-                  </td>
-                </tr>
-                <tr class="hover:bg-slate-50">
-                  <td class="px-4 py-2.5 flex items-center gap-2.5">
-                    <i class="fa-solid fa-file-excel text-emerald-600 text-base"></i>
-                    <span class="font-medium text-slate-800">TDM STATS TEMPLATE 2026</span>
-                  </td>
-                  <td class="px-4 py-2.5 text-slate-500 hidden sm:table-cell">me</td>
-                  <td class="px-4 py-2.5 text-slate-500 hidden md:table-cell">6 Jul me</td>
-                  <td class="px-4 py-2.5 text-right"><span class="text-[11px] text-slate-400">Stats Template</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
-          <i class="fa-solid fa-lightbulb text-hctm-amber text-lg mt-0.5"></i>
-          <div class="text-xs sm:text-sm text-amber-900 space-y-1">
-            <p class="font-bold">Important Note When Copying</p>
-            <p>When you click <strong>File &gt; Make a copy</strong>, Google will warn you: <em>"Apps Script file and functionality will also be copied; please review the attached script"</em> (attached script: <strong>TDM stat</strong>). Keep it in folder <strong>TDM stats 2026</strong> and click <strong>Make a copy</strong>.</p>
-          </div>
-        </div>
-      `;
-    }
-
-    // STEP 2: Fill Digital TDM Form (1 Drug = 1 Form!)
-    function renderStep2() {
-      const months = ['Januari','Februari','March','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
-      const t6Style = state.t6Status === 'Yes'
-        ? 'bg-[#D9EAD3] text-[#274E13]'
-        : state.t6Status === 'No yet'
-          ? 'bg-[#FFF2CC] text-[#7F6000]'
-          : state.t6Status === 'To other ward'
-            ? 'bg-[#EFEFEF] text-[#434343]'
-            : 'bg-white text-slate-500';
-      return `
-        ${stepHeader(2, 'Set Up Your Case & Fill the Digital Form', 'Realistic Google Sheets simulation of HCTM/JKIK/FAR/B06 (Pin. 1/2024). Click any Tarikh / Date cell to open the Google Sheets calendar popup!')}
-
-        <!-- Golden Rule Badge + Vanco Calc Button -->
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-hctm-navy text-white rounded-xl px-4 py-3 shadow-sm">
+        <div class="bg-[#f9fbfd] border-b border-gray-200 px-3 pt-2 pb-1">
           <div class="flex items-center gap-2.5">
-            <span class="bg-hctm-amber text-hctm-navy font-extrabold text-xs px-2.5 py-1 rounded-full">GOLDEN RULE</span>
-            <span class="text-xs sm:text-sm font-bold">1 Drug = 1 Form <span class="font-normal text-sky-200">(Separate tabs for separate drugs)</span></span>
+            <div class="w-7 h-7 rounded bg-[#0f9d58] flex items-center justify-center text-white shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14H7v-2h4v2zm0-4H7v-2h4v2zm0-4H7V7h4v2zm6 8h-4v-2h4v2zm0-4h-4v-2h4v2zm0-4h-4V7h4v2z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-medium text-gray-800 truncate">${title}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-yellow-100 text-yellow-800 font-semibold border border-yellow-300">.XLSX</span>
+                <span class="text-gray-400 text-xs">☆</span>
+                <span class="text-gray-400 text-xs">☁</span>
+              </div>
+              <div class="flex items-center gap-1 text-[12px] text-gray-700 mt-0.5 relative">
+                ${['File','Edit','View','Insert','Format','Data','Tools','Gemini'].map(m => `<span class="px-1.5 py-0.5 rounded hover:bg-gray-200/70 cursor-pointer">${m}</span>`).join('')}
+                <div class="relative inline-block">
+                  <button onclick="toggleExtensionsMenu()" class="px-1.5 py-0.5 rounded hover:bg-gray-200/70 cursor-pointer font-medium ${highlightExt ? 'pulse-ring bg-blue-50 text-[#1a73e8]' : ''}">Extensions</button>
+                  <div id="extDropdown" class="hidden absolute left-0 top-full mt-1 w-52 bg-white rounded-lg shadow-xl border border-gray-200 py-1.5 z-50">
+                    <div class="px-3 py-1.5 text-xs text-gray-700 menu-item cursor-pointer flex justify-between"><span>Add-ons</span><span>▸</span></div>
+                    <div class="px-3 py-1.5 text-xs text-gray-700 menu-item cursor-pointer flex justify-between"><span>Macros</span><span>▸</span></div>
+                    <div onclick="document.getElementById('extDropdown').classList.add('hidden'); showToast('Opened Apps Script (TDM stat.gs)');" class="px-3 py-2 text-xs font-semibold text-[#1a73e8] bg-blue-50 hover:bg-blue-100 cursor-pointer flex items-center gap-2 ${highlightExt ? 'pulse-ring' : ''}">
+                      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 17l5-5-5-5" stroke="#ea4335" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M12 19h8" stroke="#4285f4" stroke-width="2.5" stroke-linecap="round"/>
+                      </svg>
+                      Apps Script
+                    </div>
+                  </div>
+                </div>
+                <span class="px-1.5 py-0.5 rounded hover:bg-gray-200/70 cursor-pointer">Help</span>
+              </div>
+            </div>
           </div>
-          <button onclick="openVancoModal()" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
-            <i class="fa-solid fa-calculator text-hctm-amber"></i> IV Vancomycin Calculator Ref
-          </button>
+          <div class="mt-2 bg-[#edf2fa] rounded-full px-3 py-1 flex items-center gap-2 text-xs text-gray-700 overflow-x-auto scrollbar-thin">
+            <span>↶</span><span>↷</span><span>🖨</span><span>100% ▾</span>
+            <span class="border-l border-gray-300 h-4 mx-1"></span>
+            <span>£</span><span>%</span><span>123</span>
+            <span class="border-l border-gray-300 h-4 mx-1"></span>
+            <span>Calibri ▾</span><span>11 ▾</span>
+            <span class="border-l border-gray-300 h-4 mx-1"></span>
+            <span class="font-bold">B</span><span class="italic">I</span><span class="underline">A</span>
+            <span class="border-l border-gray-300 h-4 mx-1"></span>
+            <span>⊞</span><span>≡</span><span>🔗</span><span>+</span><span>Σ</span>
+          </div>
         </div>
+        <div class="flex items-center border-b border-gray-300 bg-white text-xs h-7">
+          <div class="w-20 px-2 border-r border-gray-300 text-gray-700 font-medium">A1:T1</div>
+          <div class="px-2 text-gray-400 italic font-serif border-r border-gray-200">fx</div>
+          <div class="px-2 text-gray-700 truncate flex-1">HCTM Digital TDM Workflow — All inputs editable & persisted across steps</div>
+        </div>
+      `;
+    }
 
-        <!-- Realistic Google Sheets Frame -->
-        <div class="bg-white rounded-xl border border-[#DADCE0] shadow-md overflow-hidden">
-          <!-- Google Sheets Title & Menu Bar -->
-          <div class="bg-[#F9FBFD] px-3 pt-2 pb-1 border-b border-[#E1E5EA]">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <div class="w-7 h-7 rounded bg-[#0F9D58] text-white flex items-center justify-center shrink-0 text-sm shadow-sm">
-                  <i class="fa-solid fa-table-cells"></i>
-                </div>
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2">
-                    <span class="text-sm font-medium text-[#1F1F1F] truncate">TDM ISO Form clerking Med 7 2026</span>
-                    <i class="fa-regular fa-star text-xs text-slate-500 hidden sm:inline"></i>
-                    <i class="fa-regular fa-folder text-xs text-slate-500 hidden sm:inline"></i>
-                    <i class="fa-solid fa-cloud-arrow-up text-xs text-slate-500 hidden sm:inline"></i>
-                  </div>
-                  <div class="flex items-center gap-0.5 text-[11px] text-[#444746] overflow-x-auto no-scrollbar">
-                    <span class="gs-menu-item">File</span>
-                    <span class="gs-menu-item">Edit</span>
-                    <span class="gs-menu-item">View</span>
-                    <span class="gs-menu-item">Insert</span>
-                    <span class="gs-menu-item">Format</span>
-                    <span class="gs-menu-item">Data</span>
-                    <span class="gs-menu-item">Tools</span>
-                    <span class="gs-menu-item hidden sm:inline">Gemini</span>
-                    <span class="gs-menu-item font-semibold text-hctm-blue" onclick="goToStep(5)">Extensions</span>
-                    <span class="gs-menu-item hidden md:inline">Help</span>
-                  </div>
-                </div>
-              </div>
-              <div class="hidden sm:flex items-center gap-1.5 shrink-0">
-                <span class="text-[10px] font-semibold bg-[#E8F0FE] text-[#1A73E8] px-2.5 py-1 rounded-full">Click Date Cells for Calendar</span>
-              </div>
-            </div>
+    function toggleExtensionsMenu() {
+      const dd = document.getElementById('extDropdown');
+      if (dd) dd.classList.toggle('hidden');
+    }
 
-            <!-- Formatting Toolbar -->
-            <div class="mt-1.5 bg-[#EDF2FA] rounded-full px-2.5 py-1 flex items-center gap-1 overflow-x-auto text-[#444746]">
-              <span class="gs-toolbar-btn" title="Undo"><i class="fa-solid fa-rotate-left"></i></span>
-              <span class="gs-toolbar-btn" title="Redo"><i class="fa-solid fa-rotate-right"></i></span>
-              <span class="gs-toolbar-btn" title="Print"><i class="fa-solid fa-print"></i></span>
-              <span class="gs-toolbar-btn" title="Paint format"><i class="fa-solid fa-paint-roller"></i></span>
-              <span class="text-[11px] font-medium px-1.5 border-r border-slate-300">100%</span>
-              <span class="text-[11px] font-medium px-1.5 hidden sm:inline">$</span>
-              <span class="text-[11px] font-medium px-1.5 hidden sm:inline">%</span>
-              <span class="text-[11px] font-medium px-1.5 border-r border-slate-300 hidden sm:inline">123</span>
-              <span class="text-[11px] px-1.5 border-r border-slate-300">Default...</span>
-              <span class="text-[11px] px-1.5 border-r border-slate-300">11</span>
-              <span class="gs-toolbar-btn font-bold">B</span>
-              <span class="gs-toolbar-btn italic">I</span>
-              <span class="gs-toolbar-btn line-through hidden md:inline-flex">S</span>
-              <span class="gs-toolbar-btn"><i class="fa-solid fa-fill-drip"></i></span>
-              <span class="gs-toolbar-btn"><i class="fa-solid fa-border-all"></i></span>
-              <span class="gs-toolbar-btn hidden md:inline-flex"><i class="fa-solid fa-align-left"></i></span>
+    function sheetsBottomTabs(activeTab, highlightTab = false) {
+      const tabs = [
+        { name: 'TDM estimation Vancomycin', step: 2 },
+        { name: 'Master_Consolidated', step: 7 },
+        { name: 'Vancomycin AUC', step: 2 },
+        { name: 'Template', step: 3 },
+        { name: state.form.name || 'CHOO, YEE YOON', step: 3, isPatient: true },
+        { name: 'Monthly_Summary', step: 9 }
+      ];
+      return `
+        <div class="bg-[#f8f9fa] border-t border-gray-300 px-3 py-1 flex items-center gap-1 overflow-x-auto scrollbar-thin relative">
+          <span class="px-2 py-1 text-gray-600 font-bold text-sm cursor-pointer">+</span>
+          <span class="px-2 py-1 text-gray-600 text-xs cursor-pointer">☰</span>
+          ${tabs.map(t => {
+            const isActive = t.name === activeTab || (t.isPatient && activeTab === 'PATIENT');
+            const pulse = highlightTab && t.isPatient;
+            return `
+              <button ${pulse ? 'onclick="toggleTabMenu()"' : `onclick="goToStep(${t.step})"`}
+                class="px-3 py-1 text-xs font-medium whitespace-nowrap border-r border-gray-200 transition ${
+                  isActive ? 'bg-white text-[#1a73e8] border-b-2 border-b-[#1a73e8] shadow-sm' : 'text-gray-600 hover:bg-gray-200/70'
+                } ${pulse ? 'pulse-ring bg-blue-50' : ''}">
+                ${t.name} ▾
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function hctmLogoSVG() {
+      return `
+        <div class="flex items-center justify-center gap-5 py-2">
+          <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-full bg-[#b91c1c] flex items-center justify-center text-white font-bold text-[10px] border-2 border-[#facc15] shadow-sm">UKM</div>
+            <div class="leading-tight text-left">
+              <div class="text-[11px] font-bold text-gray-800 tracking-tight">UNIVERSITI KEBANGSAAN</div>
+              <div class="text-[11px] font-bold text-gray-800 tracking-tight">MALAYSIA</div>
+              <div class="text-[9px] text-gray-500 italic">The National University of Malaysia</div>
             </div>
           </div>
-
-          <!-- Formula Bar -->
-          <div class="flex items-center border-b border-[#DADCE0] bg-white text-xs h-7 px-2 gap-2">
-            <div id="gs-formula-ref" class="w-14 font-mono text-[11px] font-semibold text-slate-700 border-r border-[#DADCE0] pr-2 text-center">${state.activeCellRef}</div>
-            <span class="font-serif italic text-slate-400 text-sm px-1">fx</span>
-            <div id="gs-formula-val" class="flex-1 font-mono text-[11px] text-slate-800 truncate">${state.activeCellVal}</div>
+          <div class="h-9 w-px bg-gray-300"></div>
+          <div class="flex items-center gap-1.5">
+            <div class="w-9 h-9 rounded-lg bg-[#0057a8] flex items-center justify-center text-white font-extrabold text-sm shadow-sm">H</div>
+            <div class="leading-tight text-left">
+              <div class="text-lg font-extrabold text-[#0057a8] tracking-tight leading-none">HCTM</div>
+              <div class="text-[8px] font-semibold text-gray-600 tracking-wide">HOSPITAL CANSELOR TUANKU MUHRIZ</div>
+            </div>
           </div>
+        </div>
+      `;
+    }
 
-          <!-- Spreadsheet Grid -->
-          <div class="overflow-x-auto bg-white">
-            <table class="w-full sheet-table border-collapse min-w-[820px]">
+    // STEP 1: Google Drive & Make a Copy
+    function renderStep1() {
+      const folders = [
+        'CCU CRW', 'JAN-NOV 2026 TDM STATS', 'Med 1', 'Med 2', 'Med 3',
+        'Med 7 Virtual Onco o&g Warga Executive S8 SCU', 'S1 & HDW', 'S3'
+      ];
+      return `
+        <div class="p-4 sm:p-6 bg-white flex-1">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-gray-200">
+            <div class="flex items-center gap-2 text-lg font-medium text-gray-800">
+              <svg class="w-6 h-6 text-[#1a73e8]" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+              <span>Shared with me</span>
+              <span class="text-gray-400">›</span>
+              <span class="font-semibold">TDM stats 2026 ▾</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600">Type ▾</span>
+              <span class="px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600">People ▾</span>
+              <span class="px-2.5 py-1 text-xs border border-gray-300 rounded-md text-gray-600">Modified ▾</span>
+            </div>
+          </div>
+          <div class="mt-3 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
               <thead>
-                <tr>
-                  <th class="sheet-header-cell w-8"></th>
-                  <th class="sheet-header-cell w-36">A–B</th>
-                  <th class="sheet-header-cell w-28">C–E</th>
-                  <th class="sheet-header-cell w-24">F–I</th>
-                  <th class="sheet-header-cell w-28">J–L</th>
-                  <th class="sheet-header-cell w-28">M–O</th>
-                  <th class="sheet-header-cell w-44 bg-[#FFF9C4] text-[#5F4B00]">T (Helper Box)</th>
+                <tr class="border-b border-gray-200 text-gray-600">
+                  <th class="py-2 font-medium">Name ↑</th>
+                  <th class="py-2 font-medium">Owner</th>
+                  <th class="py-2 font-medium">Date modified</th>
+                  <th class="py-2 font-medium text-right">File size</th>
                 </tr>
               </thead>
               <tbody>
-                <!-- Row 4: ISO Doc Control -->
-                <tr>
-                  <td class="sheet-header-cell">4</td>
-                  <td colspan="3" class="border-r-0 border-b-0"></td>
-                  <td colspan="2" class="border border-slate-800 bg-white text-[10px] font-mono leading-tight p-1.5">
-                    <div class="font-bold">HCTM/JKIK/FAR/B06 (Pin. 1/2024)</div>
-                    <div>Tarikh Kuatkuasa: 15/07/2024</div>
-                  </td>
-                  <td class="bg-[#FFFF00] font-bold text-[10px] text-slate-900 p-2 align-bottom border-b-0">
-                    Transferred to Master sheet? and the month for stat
-                  </td>
+                ${folders.map(f => `
+                  <tr class="border-b border-gray-100 hover:bg-gray-50">
+                    <td class="py-2.5 flex items-center gap-2.5 font-medium text-gray-800"><span class="text-gray-600 text-base">📁</span> ${f}</td>
+                    <td class="py-2.5 text-gray-600">${f === 'Med 1' ? 'Nur Jannah Azman' : 'me'}</td>
+                    <td class="py-2.5 text-gray-500">${f === 'Med 1' || f === 'Med 3' ? '24 Dec' : '21 Dec'}</td>
+                    <td class="py-2.5 text-right text-gray-400">—</td>
+                  </tr>
+                `).join('')}
+                <tr class="border-b border-gray-100 hover:bg-gray-50">
+                  <td class="py-2.5 flex items-center gap-2.5 text-gray-500"><span class="text-purple-600 text-base">📝</span> TDM_Vancomycin Stewardship 2026</td>
+                  <td class="py-2.5 text-gray-400 italic" colspan="2">Fillable inside Step 4 before running Apps Script</td>
+                  <td class="py-2.5 text-right text-gray-400">—</td>
                 </tr>
-
-                <!-- Row 6-7: Hospital Header -->
-                <tr>
-                  <td class="sheet-header-cell">6</td>
-                  <td colspan="5" class="text-center py-2.5 bg-white">
-                    <div class="flex items-center justify-center gap-4 mb-1">
-                      <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 border border-slate-300 rounded px-2 py-0.5 bg-slate-50">
-                        <i class="fa-solid fa-university text-red-700"></i> UKM
-                      </span>
-                      <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#0055A4] tracking-tight">
-                        <i class="fa-solid fa-hospital text-[#0077B6]"></i> HCTM
-                      </span>
-                    </div>
-                    <div class="text-xs font-bold text-slate-900">JABATAN FARMASI / <i>DEPARTMENT OF PHARMACY</i></div>
-                    <div class="text-[13px] font-extrabold text-black tracking-tight">BORANG PEMANTAUAN TERAPEUTIK UBAT <i>(THERAPEUTIC DRUG MONITORING FORM)</i></div>
+                <tr class="border-b border-gray-200 bg-blue-50/70 hover:bg-blue-100/70 transition cursor-pointer" onclick="openCopyModal()">
+                  <td class="py-3 flex items-center gap-2.5 font-semibold text-gray-900">
+                    <span class="w-5 h-5 rounded bg-[#0f9d58] text-white flex items-center justify-center text-[11px] font-bold">⊞</span>
+                    TEMPLATE 2027 Ward TDM ISO Form
+                    <button class="ml-2 px-2.5 py-1 rounded bg-[#1a73e8] text-white text-[11px] font-semibold pulse-ring shadow-sm">Make a copy →</button>
                   </td>
-                  <td class="bg-[#FCE5CD] p-1.5 align-middle">
-                    <select onchange="state.t6Status = this.value; renderStep();" class="w-full rounded-full px-2 py-1 text-[10px] font-bold border border-amber-300 outline-none ${t6Style}">
-                      <option value="" ${state.t6Status === '' ? 'selected' : ''}>Select status...</option>
-                      <option value="Yes" ${state.t6Status === 'Yes' ? 'selected' : ''}>Yes</option>
-                      <option value="No yet" ${state.t6Status === 'No yet' ? 'selected' : ''}>No yet</option>
-                      <option value="To other ward" ${state.t6Status === 'To other ward' ? 'selected' : ''}>To other ward</option>
-                    </select>
-                  </td>
-                </tr>
-
-                <!-- Row 8: Nama & Singkatan -->
-                <tr>
-                  <td class="sheet-header-cell">8</td>
-                  <td class="font-medium bg-white">Nama / <i>Name</i></td>
-                  <td colspan="2" onclick="setActiveCell('D8', 'CHOO, YEE YOON')" class="font-bold text-center cursor-pointer">
-                    <input type="text" value="CHOO, YEE YOON" onfocus="setActiveCell('D8', this.value)" class="w-full text-center font-bold outline-none bg-transparent" />
-                  </td>
-                  <td class="font-medium bg-white">Singkatan / <i>Initials</i></td>
-                  <td onclick="setActiveCell('M8', 'Lydia')" class="text-center cursor-pointer">
-                    <input type="text" value="Lydia" onfocus="setActiveCell('M8', this.value)" class="w-full text-center outline-none bg-transparent" />
-                  </td>
-                  <td class="bg-[#D9EAD3] p-1.5 align-middle">
-                    <select onchange="state.t7Month = this.value; renderStep();" class="w-full bg-white/80 rounded-full px-2 py-0.5 text-[10px] font-bold text-slate-700 border border-emerald-300 outline-none">
-                      ${months.map(m => `<option value="${m}" ${state.t7Month === m ? 'selected' : ''}>${m}</option>`).join('')}
-                    </select>
-                  </td>
-                </tr>
-
-                <!-- Row 9: RN & Ubat -->
-                <tr>
-                  <td class="sheet-header-cell">9</td>
-                  <td class="font-medium">No Pendaftaran / <i>RN</i></td>
-                  <td colspan="2" class="text-center font-mono">
-                    <input type="text" value="M742043" onfocus="setActiveCell('D9', this.value)" class="w-full text-center font-mono outline-none bg-transparent" />
-                  </td>
-                  <td class="font-medium">Ubat / <i>Drug</i></td>
-                  <td>
-                    <select onchange="setActiveCell('M9', this.value)" class="w-full bg-transparent outline-none font-medium text-center">
-                      <option selected>Vancomycin</option>
-                      <option>Gentamicin</option>
-                      <option>Amikacin</option>
-                      <option>Phenytoin</option>
-                      <option>Digoxin</option>
-                      <option>Theophylline</option>
-                      <option>Sodium Valproate</option>
-                      <option>Carbamazepine</option>
-                    </select>
-                  </td>
-                  <td class="p-1.5 text-center bg-white">
-                    <button type="button" onclick="openVancoFormModal('CHOO, YEE YOON', 'M742043')" class="text-[#1155CC] underline text-[11px] font-semibold hover:text-blue-800">
-                      Vanco steward form
-                    </button>
-                  </td>
-                </tr>
-
-                <!-- Row 10: Umur & Tarikh (Clickable Calendar!) -->
-                <tr>
-                  <td class="sheet-header-cell">10</td>
-                  <td class="font-medium">Umur / <i>Age</i></td>
-                  <td colspan="2" class="text-center">69</td>
-                  <td class="font-medium">Tarikh / <i>Date</i></td>
-                  <td
-                    onclick="openCalendarPopover(event, 'headerDate', 'M10')"
-                    class="cursor-pointer hover:bg-blue-50 transition group relative"
-                    title="Click to open Google Sheets calendar"
-                  >
-                    <div class="flex items-center justify-between gap-1 font-mono font-semibold text-slate-800">
-                      <span id="header-date-cell">${state.headerDate}</span>
-                      <i class="fa-regular fa-calendar text-[10px] text-[#1A73E8] opacity-70 group-hover:opacity-100"></i>
-                    </div>
-                  </td>
-                  <td class="bg-slate-50/40"></td>
-                </tr>
-
-                <!-- Row 11: Jantina & Diagnosa -->
-                <tr>
-                  <td class="sheet-header-cell">11</td>
-                  <td class="font-medium">Jantina / <i>Gender</i></td>
-                  <td class="text-center font-medium">P / F</td>
-                  <td class="text-center font-medium">L / M</td>
-                  <td class="font-medium" rowspan="2">Diagnosa / <i>Diagnosis</i></td>
-                  <td rowspan="2" class="text-left align-middle">
-                    <input type="text" value="Presumed CRBSI" onfocus="setActiveCell('M11', this.value)" class="w-full text-[11px] outline-none bg-transparent" />
-                  </td>
-                  <td class="bg-slate-50/40"></td>
-                </tr>
-
-                <!-- Row 12: Wad/Katil -->
-                <tr>
-                  <td class="sheet-header-cell">12</td>
-                  <td class="font-medium">Wad/Katil / <i>Ward/Bed</i></td>
-                  <td colspan="2" class="p-1">
-                    <select onchange="setActiveCell('D12', this.value)" class="w-full bg-[#EFEFEF] rounded-full px-2.5 py-0.5 text-[11px] font-medium text-center outline-none">
-                      <option selected>Med 7</option>
-                      <option>Med 8</option>
-                      <option>Surg 6</option>
-                      <option>Surg 8</option>
-                      <option>Ortho M</option>
-                      <option>Ortho F</option>
-                      <option>GICU</option>
-                      <option>HDW</option>
-                      <option>Onco</option>
-                      <option>Trauma</option>
-                      <option>Virtual</option>
-                    </select>
-                  </td>
-                  <td class="bg-slate-50/40"></td>
-                </tr>
-
-                <!-- Row 13: Weight -->
-                <tr>
-                  <td class="sheet-header-cell">13</td>
-                  <td class="font-medium">Berat Badan Pesakit / <i>Patient weight (kg)</i></td>
-                  <td colspan="2" class="text-center font-semibold">50kg</td>
-                  <td colspan="2" class="bg-slate-50/30"></td>
-                  <td class="bg-slate-50/40"></td>
-                </tr>
-
-                <!-- Row 14: SAMPLING HEADER -->
-                <tr>
-                  <td class="sheet-header-cell">14</td>
-                  <td colspan="5" class="bg-[#BDBDBD] font-bold text-black text-[11px] tracking-wide">
-                    PENSAMPELAN / <i>SAMPLING</i>
-                  </td>
-                  <td class="bg-slate-50/40"></td>
-                </tr>
-
-                <!-- Row 15: Sampling Tarikh / Date (Interactive Calendar + Manual Validation!) -->
-                <tr>
-                  <td class="sheet-header-cell">15</td>
-                  <td class="font-semibold bg-amber-50/60">
-                    Tarikh / <i>Date</i>
-                    <span class="block text-[9px] font-normal text-amber-800">Click cell for calendar</span>
-                  </td>
-                  <td class="bg-amber-50/30 gs-cell-active p-1">
-                    <div class="flex items-center gap-1">
-                      <input
-                        id="sampling-date-input"
-                        type="text"
-                        value="${state.samplingDate}"
-                        oninput="validateDateInput(this.value); setActiveCell('C15', this.value);"
-                        onclick="openCalendarPopover(event, 'samplingDate', 'C15')"
-                        placeholder="dd/mm/yyyy"
-                        class="w-full text-center font-mono text-[11px] font-bold py-1 px-1 rounded border outline-none cursor-pointer"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    onclick="openCalendarPopover(event, 'samplingDate2', 'D15')"
-                    class="text-center font-mono cursor-pointer hover:bg-blue-50 transition group"
-                    title="Click to open Google Sheets calendar"
-                  >
-                    <span id="sampling-date2-cell">${state.samplingDate2}</span>
-                    <i class="fa-regular fa-calendar text-[9px] text-[#1A73E8] ml-1 opacity-60 group-hover:opacity-100"></i>
-                  </td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="bg-slate-50/40"></td>
-                </tr>
-
-                <!-- Row 16: Ubat / Drug -->
-                <tr>
-                  <td class="sheet-header-cell">16</td>
-                  <td class="font-medium">Ubat / <i>Drug</i></td>
-                  <td class="text-center text-[11px]">Vancomycin</td>
-                  <td class="text-center text-[11px]">Vancomycin</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="bg-slate-50/40"></td>
-                </tr>
-
-                <!-- Row 17: Dos / Selang -->
-                <tr>
-                  <td class="sheet-header-cell">17</td>
-                  <td class="font-medium">Dos/ Selang / <i>Dose / Interval</i></td>
-                  <td class="text-center font-medium">1250mg stat</td>
-                  <td class="text-center font-medium">500mg bd</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="bg-slate-50/40"></td>
-                </tr>
-
-                <!-- Row 18: Waktu Dos -->
-                <tr>
-                  <td class="sheet-header-cell">18</td>
-                  <td class="font-medium">Waktu Dos / <i>Dosing time</i></td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="bg-slate-50/40"></td>
-                </tr>
-
-                <!-- Row 19: Peak (Thick Black Border) -->
-                <tr class="border-t-2 border-b-2 border-black">
-                  <td class="sheet-header-cell">19</td>
-                  <td class="font-semibold">Paras Maksimum / <i>Peak</i></td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="bg-slate-50/40"></td>
-                </tr>
-
-                <!-- Row 20: Waktu -->
-                <tr>
-                  <td class="sheet-header-cell">20</td>
-                  <td class="font-medium">Waktu / <i>Time</i></td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="bg-slate-50/40"></td>
-                </tr>
-
-                <!-- Row 21: Random (Thick Black Border) -->
-                <tr class="border-t-2 border-b-2 border-black">
-                  <td class="sheet-header-cell">21</td>
-                  <td class="font-semibold">Rawak / <i>Random</i></td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="bg-slate-50/40"></td>
-                </tr>
-
-                <!-- Row 22: Waktu -->
-                <tr>
-                  <td class="sheet-header-cell">22</td>
-                  <td class="font-medium">Waktu / <i>Time</i></td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="bg-slate-50/40"></td>
-                </tr>
-
-                <!-- Row 23: Trough (Thick Black Border) -->
-                <tr class="border-t-2 border-b-2 border-black">
-                  <td class="sheet-header-cell">23</td>
-                  <td class="font-semibold">Paras Minimum / <i>Trough</i></td>
-                  <td onclick="setActiveCell('C23', '7.1')" class="text-center font-bold text-hctm-navy cursor-pointer">7.1</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="text-center text-slate-400">-</td>
-                  <td class="bg-slate-50/40"></td>
+                  <td class="py-3 text-gray-700">me</td>
+                  <td class="py-3 text-gray-600">24 Dec</td>
+                  <td class="py-3 text-right text-gray-600">253 KB</td>
                 </tr>
               </tbody>
             </table>
-          </div>
-
-          <!-- Bottom Google Sheets Tab Bar -->
-          <div class="bg-[#F1F3F4] border-t border-[#DADCE0] flex items-center overflow-x-auto px-2 h-8">
-            <span class="px-2 text-slate-600 text-xs cursor-pointer hover:bg-slate-200 rounded"><i class="fa-solid fa-plus"></i></span>
-            <span class="px-2 text-slate-600 text-xs cursor-pointer hover:bg-slate-200 rounded mr-1"><i class="fa-solid fa-bars"></i></span>
-            <span class="gs-tab" onclick="openVancoModal()">TDM estimation Vancomycin</span>
-            <span class="gs-tab" onclick="goToStep(6)">Master_Consolidated</span>
-            <span class="gs-tab">Vancomycin AUC</span>
-            <span class="gs-tab">Template</span>
-            <span class="gs-tab active">CHOO, YEE YOON <i class="fa-solid fa-caret-down text-[9px]"></i></span>
-            <span class="gs-tab">AINOL ADNAN, ABDULLAH</span>
-            <span class="gs-tab">JANUDIN, SARDI @ MOHD YUSOP</span>
-          </div>
-
-          <!-- Date Validator Feedback Bar -->
-          <div class="p-3 bg-white border-t border-slate-100">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 mb-1">
-              <span>Test invalid vs valid format:</span>
-              <div class="flex gap-2">
-                <button type="button" onclick="state.samplingDate='10-12-2026'; document.getElementById('sampling-date-input').value='10-12-2026'; validateDateInput('10-12-2026');" class="underline text-hctm-red font-semibold">10-12-2026 (Bad)</button>
-                <button type="button" onclick="state.samplingDate='2026/12/10'; document.getElementById('sampling-date-input').value='2026/12/10'; validateDateInput('2026/12/10');" class="underline text-hctm-red font-semibold">2026/12/10 (Bad)</button>
-                <button type="button" onclick="state.samplingDate='10/12/2026'; document.getElementById('sampling-date-input').value='10/12/2026'; validateDateInput('10/12/2026');" class="underline text-hctm-emerald font-semibold">10/12/2026 (Valid)</button>
-              </div>
-            </div>
-            <div id="date-validator-feedback"></div>
           </div>
         </div>
       `;
     }
 
-    // STEP 3: Mark the Yellow Helper Box (Column T)
-    function renderStep3() {
-      const months = ['Januari','Februari','March','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
-      return `
-        ${stepHeader(3, 'Mark the Yellow Helper Box (Column T)', 'Before transferring to the Master sheet, update the yellow box on the right side of the patient tab so Apps Script captures the case.')}
+    function openCopyModal() {
+      openModal(`
+        <div class="p-6">
+          <h2 class="text-xl font-medium text-gray-900 mb-4">Copy document</h2>
+          <label class="block text-xs font-medium text-[#1a73e8] mb-1">Name *</label>
+          <input type="text" value="Copy of TDM ISO Form clerking 2026 template" class="w-full px-3 py-2 border-2 border-[#1a73e8] rounded-md text-sm mb-4 focus:outline-none">
+          <div class="text-xs font-medium text-gray-700 mb-1.5">Attached Apps Script file</div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 border border-gray-300 rounded-full text-xs font-medium text-gray-700 mb-3"><span>📜</span> TDM stat</div>
+          <div class="bg-[#fef7e0] border border-[#fde293] rounded-lg p-3 text-xs text-[#7c5800] mb-4 flex items-start gap-2">
+            <span>⚠️</span><span>Apps Script file and functionality will also be copied; please review the attached script</span>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 text-xs font-medium text-[#1a73e8] hover:bg-blue-50 rounded-full">Cancel</button>
+            <button onclick="closeModal(); showToast('Template copied with TDM stat Apps Script!'); goToStep(2);" class="px-5 py-2 text-xs font-semibold bg-[#1a73e8] text-white rounded-full hover:bg-[#1557b0] shadow-sm">Make a copy</button>
+          </div>
+        </div>
+      `);
+    }
 
-        <div class="grid md:grid-cols-12 gap-5 items-start">
-          <!-- Mockup of Right Side Col T -->
-          <div class="md:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="bg-slate-100 border-b border-slate-200 px-3 py-1.5 flex items-center justify-between text-[11px] font-mono text-slate-600">
-              <span>Google Sheets • Right Side</span>
-              <span class="font-bold">Column T (Rows 5–8)</span>
+    // STEP 2: Vancomycin Estimation Calculator
+    function calculateVanco() {
+      const { age, weight, height, srcr, gender, vdFactor, practDose, practTau } = state.calc;
+      const gFactor = gender === 'Male' ? 1.23 : 1.04;
+      const ibw = gender === 'Male' ? 50 + 0.9 * (height - 152.4) : 45.5 + 0.9 * (height - 152.4);
+      const bmi = weight / Math.pow(Math.max(height, 1) / 100, 2);
+      const adjBw = ibw + 0.4 * (weight - ibw);
+      const pctOver = ((weight - ibw) / Math.max(ibw, 1)) * 100;
+      const dosingWt = bmi < 25 ? weight : bmi < 30 ? ibw : adjBw;
+      const adjSrcr = Math.max(srcr, 88.4);
+      const clcr = ((140 - age) * dosingWt * gFactor) / adjSrcr;
+      const vd = vdFactor * weight;
+      const cl = 0.039 * clcr;
+      const ke = cl / Math.max(vd, 1);
+      const tHalf = 0.693 / Math.max(ke, 0.001);
+      const dose = Math.round((cl * 20 * (state.calc.realTau || 6)) / 10) * 10;
+      const estCmaxMg = ((practDose / Math.max(vd, 1)) / Math.max(1 - Math.exp(-ke * practTau), 0.1));
+      const estCminMg = estCmaxMg * Math.exp(-ke * Math.max(practTau - 1, 0.5));
+      return { gFactor, ibw, bmi, adjBw, pctOver, dosingWt, clcr, vd, cl, ke, tHalf, dose, estCmaxMg, estCminMg };
+    }
+
+    function updateCalc(field, val) {
+      state.calc[field] = field === 'gender' ? val : (parseFloat(val) || 0);
+      renderWorkspace();
+    }
+
+    function renderStep2() {
+      const r = calculateVanco();
+      return `
+        ${sheetsTopChrome('TDM ISO Form clerking 2026 template')}
+        <div class="flex-1 overflow-auto p-3 scrollbar-thin bg-white">
+          <div class="min-w-[820px] max-w-[1050px] mx-auto border border-gray-300">
+            <div class="bg-[#ff0000] text-black text-center font-bold text-base py-1.5 border-b border-gray-400">Creatinine Clearance & IBW</div>
+            <div class="grid grid-cols-12 text-xs">
+              <div class="col-span-2 gs-cell bg-[#f4b084] font-medium">Age</div>
+              <div class="col-span-1 gs-cell bg-[#00ffff] p-0"><input type="number" value="${state.calc.age}" onchange="updateCalc('age', this.value)" class="w-full h-full bg-[#00ffff] text-right font-bold px-1.5 py-1 focus:outline-none"></div>
+              <div class="col-span-1 gs-cell"></div>
+              <div class="col-span-1 gs-cell bg-[#00b0f0] font-medium">Actual Wt</div>
+              <div class="col-span-1 gs-cell bg-[#00ffff] p-0"><input type="number" value="${state.calc.weight}" onchange="updateCalc('weight', this.value)" class="w-full h-full bg-[#00ffff] text-right font-bold px-1.5 py-1 focus:outline-none"></div>
+              <div class="col-span-2 gs-cell bg-[#ffff00] font-medium">Gender</div>
+              <div class="col-span-2 gs-cell bg-[#00ffff] p-0">
+                <select onchange="updateCalc('gender', this.value)" class="w-full h-full bg-[#00ffff] font-bold px-1 py-1 focus:outline-none">
+                  <option ${state.calc.gender === 'Male' ? 'selected' : ''}>Male</option>
+                  <option ${state.calc.gender === 'Female' ? 'selected' : ''}>Female</option>
+                </select>
+              </div>
+              <div class="col-span-1 gs-cell bg-[#ffff00] font-bold">BMI</div>
+              <div class="col-span-1 gs-cell bg-[#ffff00] text-right font-bold">${r.bmi.toFixed(2)}</div>
+
+              <div class="col-span-2 gs-cell bg-[#f4b084] font-medium">Chosen Weight</div>
+              <div class="col-span-1 gs-cell bg-[#00ffff] text-right font-bold">${state.calc.weight}</div>
+              <div class="col-span-3 gs-cell text-[10px] text-gray-500 italic flex items-center">Edit any cyan cell to recalculate</div>
+              <div class="col-span-2 gs-cell bg-[#ffff00] font-medium">Height (cm)</div>
+              <div class="col-span-2 gs-cell bg-[#00ffff] p-0"><input type="number" value="${state.calc.height}" onchange="updateCalc('height', this.value)" class="w-full h-full bg-[#00ffff] text-right font-bold px-1.5 py-1 focus:outline-none"></div>
+              <div class="col-span-2 gs-cell bg-[#f4b084] text-center font-bold">% &gt; IBW: ${r.pctOver.toFixed(1)}%</div>
+
+              <div class="col-span-2 gs-cell bg-[#f4b084] font-medium">Srcr (umol/L)</div>
+              <div class="col-span-1 gs-cell bg-[#00ffff] p-0"><input type="number" value="${state.calc.srcr}" onchange="updateCalc('srcr', this.value)" class="w-full h-full bg-[#00ffff] text-right font-bold px-1.5 py-1 focus:outline-none"></div>
+              <div class="col-span-3 gs-cell text-[10px] text-gray-600">*Adjust srcr to 88.4 if &lt;88.4</div>
+              <div class="col-span-2 gs-cell bg-[#ffff00] font-medium">IBW (kg)</div>
+              <div class="col-span-2 gs-cell text-right font-bold">${r.ibw.toFixed(2)}</div>
+              <div class="col-span-2 gs-cell bg-[#ddebf7] text-[10px]">BMI &lt;25: Actual BW</div>
+
+              <div class="col-span-2 gs-cell bg-[#f4b084] font-bold">CLCR (ml/min)</div>
+              <div class="col-span-1 gs-cell bg-[#d9e1f2] text-right font-bold text-[#002060]">${r.clcr.toFixed(2)}</div>
+              <div class="col-span-1 gs-cell bg-[#92d050] font-bold">Gender Factor</div>
+              <div class="col-span-2 gs-cell text-right font-bold">${r.gFactor}</div>
+              <div class="col-span-2 gs-cell bg-[#ffff00] font-medium">Adjusted BW</div>
+              <div class="col-span-2 gs-cell text-right font-bold">${r.adjBw.toFixed(2)}</div>
+              <div class="col-span-2 gs-cell bg-[#ddebf7] text-[10px]">BMI ≥30: AdjBW</div>
             </div>
-            <div class="p-4">
-              <table class="w-full sheet-table border-collapse">
-                <thead>
-                  <tr>
-                    <th class="sheet-header-cell w-10"></th>
-                    <th class="sheet-header-cell">S</th>
-                    <th class="sheet-header-cell bg-amber-100 text-amber-900">T</th>
-                    <th class="sheet-header-cell">U</th>
-                  </tr>
-                </thead>
+
+            <div class="bg-[#002060] text-white text-center font-bold text-sm py-1.5 mt-1">IV VANCOMYCIN CALCULATOR FOR ADULT PATIENTS</div>
+            <div class="grid grid-cols-12 text-xs">
+              <div class="col-span-2 gs-cell bg-[#ffff00] font-bold">Vd (L)</div>
+              <div class="col-span-1 gs-cell bg-[#fce4d6] text-right font-bold text-red-600">${r.vd.toFixed(0)}</div>
+              <div class="col-span-2 gs-cell bg-[#d97706] text-white font-medium">Dehydrated (&gt;20:1)</div>
+              <div class="col-span-1 gs-cell text-right font-bold">${(0.55 * state.calc.weight).toFixed(0)}</div>
+              <div class="col-span-2 gs-cell bg-[#a9d08e] font-medium">Overhydrated (&lt;10:1)</div>
+              <div class="col-span-1 gs-cell text-right font-bold">${(0.8 * state.calc.weight).toFixed(0)}</div>
+              <div class="col-span-2 gs-cell bg-[#ffc0cb] font-medium">Chosen Vd (L/kg)</div>
+              <div class="col-span-1 gs-cell bg-[#00ffff] p-0"><input type="number" step="0.05" value="${state.calc.vdFactor}" onchange="updateCalc('vdFactor', this.value)" class="w-full h-full bg-[#00ffff] text-right font-bold px-1.5 py-1 focus:outline-none"></div>
+
+              <div class="col-span-2 gs-cell bg-[#ffff00] font-bold">CL (L/h)</div>
+              <div class="col-span-1 gs-cell text-right font-bold">${r.cl.toFixed(2)}</div>
+              <div class="col-span-2 gs-cell bg-[#ffff00] font-bold">Ke (h⁻¹)</div>
+              <div class="col-span-1 gs-cell bg-[#fce4d6] text-right font-bold text-red-600">${r.ke.toFixed(4)}</div>
+              <div class="col-span-2 gs-cell bg-[#ffff00] font-bold">T1/2 (h)</div>
+              <div class="col-span-1 gs-cell bg-[#fce4d6] text-right font-bold text-red-600">${r.tHalf.toFixed(2)}</div>
+              <div class="col-span-3 gs-cell bg-[#d9e1f2] font-medium">Dosing Wt: <strong>${r.dosingWt.toFixed(1)} kg</strong></div>
+            </div>
+
+            <div class="bg-[#002060] text-white text-center font-bold text-xs py-1 mt-1">DOSE INITIATION</div>
+            <div class="grid grid-cols-12 text-xs items-center">
+              <div class="col-span-2 gs-cell bg-[#002060] text-white font-bold text-sm text-center py-2">RESULT</div>
+              <div class="col-span-2 gs-cell bg-[#f4b084] text-center font-bold text-base py-2">${r.dose} mg</div>
+              <div class="col-span-2 gs-cell bg-[#f4b084] text-center font-bold py-2">
+                <input type="number" value="${state.calc.realTau}" onchange="updateCalc('realTau', this.value)" class="w-10 text-center bg-white/70 rounded font-bold"> hrly
+              </div>
+              <div class="col-span-2 gs-cell font-bold text-red-600 text-sm text-center py-2">PRACTICAL</div>
+              <div class="col-span-2 gs-cell bg-[#00ffff] border-2 border-red-500 p-0">
+                <input type="number" step="250" value="${state.calc.practDose}" onchange="updateCalc('practDose', this.value)" class="w-full text-center font-bold text-base py-1.5 bg-[#00ffff] focus:outline-none">
+              </div>
+              <div class="col-span-2 gs-cell bg-[#00ffff] border-2 border-red-500 p-0">
+                <div class="flex items-center justify-center font-bold">
+                  <input type="number" value="${state.calc.practTau}" onchange="updateCalc('practTau', this.value)" class="w-10 text-center font-bold text-base py-1.5 bg-[#00ffff] focus:outline-none"> hrly
+                </div>
+              </div>
+
+              <div class="col-span-2 gs-cell bg-[#ffff00] font-bold text-right">Cmax Est:</div>
+              <div class="col-span-2 gs-cell bg-black text-white text-right font-bold">${(r.estCmaxMg * 0.69).toFixed(2)} umol/L</div>
+              <div class="col-span-2 gs-cell bg-[#fce4d6] font-bold">→ ${r.estCmaxMg.toFixed(2)} mg/L</div>
+              <div class="col-span-2 gs-cell bg-[#ffff00] font-bold text-right">Cmin Est:</div>
+              <div class="col-span-2 gs-cell bg-black text-white text-right font-bold">${(r.estCminMg * 0.69).toFixed(2)} umol/L</div>
+              <div class="col-span-2 gs-cell bg-[#fce4d6] font-bold">→ ${r.estCminMg.toFixed(2)} mg/L</div>
+            </div>
+          </div>
+          <div class="mt-3 text-center">
+            <button onclick="goToStep(3)" class="px-4 py-2 rounded-lg bg-[#1a73e8] text-white text-xs font-semibold hover:bg-[#1557b0] shadow-sm">
+              Proceed to Step 3: Fill in the Digital TDM ISO Form →
+            </button>
+          </div>
+        </div>
+        ${sheetsBottomTabs('TDM estimation Vancomycin')}
+      `;
+    }
+
+    // STEP 3: Fully Editable Digital TDM Form with Dropdown Calendar Date Pickers
+    function updateFormField(field, val) {
+      state.form[field] = val;
+      if (field === 'date') updateDateBadge();
+    }
+    function updateFormDatePicker(field, isoVal) {
+      state.form[field] = isoToDDMMYYYY(isoVal);
+      renderWorkspace();
+    }
+    function updateSamplingField(idx, field, val) {
+      state.form.sampling[idx][field] = val;
+    }
+    function updateSamplingDatePicker(idx, isoVal) {
+      state.form.sampling[idx].date = isoToDDMMYYYY(isoVal);
+      renderWorkspace();
+    }
+    function updateDateBadge() {
+      const box = document.getElementById('dateValidationBox');
+      if (!box) return;
+      const valid = validateDateDDMMYYYY(state.form.date);
+      if (valid) {
+        box.className = 'mb-3 max-w-[1160px] mx-auto px-3 py-2 rounded-lg bg-[#e6f4ea] border border-[#ceead6] text-[#137333] text-xs font-medium flex items-center justify-between gap-2';
+        box.innerHTML = '<span>✓ Valid date format (<strong>dd/mm/yyyy</strong>): Stat will be captured properly!</span>';
+      } else {
+        box.className = 'mb-3 max-w-[1160px] mx-auto px-3 py-2 rounded-lg bg-[#fce8e6] border border-[#f5c6c2] text-[#c5221f] text-xs font-semibold flex items-center justify-between gap-2';
+        box.innerHTML = '<span>⚠️ If dates are not in <strong>dd/mm/yyyy</strong> format, the stat will NOT be captured!</span>';
+      }
+    }
+
+    function renderStep3() {
+      const valid = validateDateDDMMYYYY(state.form.date);
+      const isoMain = ddmmyyyyToISO(state.form.date);
+      return `
+        ${sheetsTopChrome('TDM ISO Form clerking Med 7 2026')}
+        <div class="flex-1 overflow-auto p-3 scrollbar-thin bg-white">
+          <div id="dateValidationBox" class="mb-3 max-w-[1160px] mx-auto px-3 py-2 rounded-lg ${valid ? 'bg-[#e6f4ea] border border-[#ceead6] text-[#137333]' : 'bg-[#fce8e6] border border-[#f5c6c2] text-[#c5221f]'} text-xs font-medium flex items-center justify-between gap-2">
+            <span>${valid ? '✓ Valid date format (<strong>dd/mm/yyyy</strong>): Stat will be captured properly!' : '⚠️ If dates are not in <strong>dd/mm/yyyy</strong> format, the stat will NOT be captured!'}</span>
+          </div>
+
+          <div class="min-w-[960px] max-w-[1160px] mx-auto flex gap-4 items-start">
+            <!-- Left: Main Bilingual ISO Form -->
+            <div class="flex-1 bg-white">
+              <div class="flex justify-between items-start mb-1">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-amber-400 text-amber-900 text-xs font-bold shadow-sm">
+                  📌 1 Drug for 1 Form
+                </div>
+                <div class="border border-gray-800 px-3 py-1 text-[11px] leading-snug bg-white">
+                  <div class="font-semibold">HCTM/JKIK/FAR/B06 (Pin. 1/2024)</div>
+                  <div>Tarikh Kuatkuasa: 15/07/2024</div>
+                </div>
+              </div>
+
+              ${hctmLogoSVG()}
+              <div class="text-center mb-2">
+                <div class="text-sm font-bold text-gray-900">JABATAN FARMASI / <em>DEPARTMENT OF PHARMACY</em></div>
+                <div class="text-sm font-bold text-gray-900">BORANG PEMANTAUAN TERAPEUTIK UBAT (<em>THERAPEUTIC DRUG MONITORING FORM</em>)</div>
+              </div>
+
+              <table class="w-full form-border text-xs border-collapse">
                 <tbody>
                   <tr>
-                    <td class="sheet-header-cell">5</td>
-                    <td></td>
-                    <td class="bg-[#FFFF00] font-bold text-slate-900 text-xs leading-snug p-3">
-                      Transfered to Master sheet? and the month for stat
+                    <td class="p-1.5 font-medium w-[19%]">Nama / <em>Name</em></td>
+                    <td class="p-0 w-[31%]" colspan="3">
+                      <input type="text" value="${state.form.name}" oninput="updateFormField('name', this.value)" class="w-full px-2 py-1 font-semibold text-center focus:outline-none focus:bg-blue-50">
                     </td>
-                    <td></td>
+                    <td class="p-1.5 font-medium w-[19%]">Singkatan / <em>Initials</em></td>
+                    <td class="p-0 w-[31%]">
+                      <input type="text" value="${state.form.initials}" oninput="updateFormField('initials', this.value)" class="w-full px-2 py-1 font-medium text-center focus:outline-none focus:bg-blue-50">
+                    </td>
                   </tr>
                   <tr>
-                    <td class="sheet-header-cell">6</td>
-                    <td></td>
-                    <td class="bg-[#FCE5CD] p-2">
-                      <select
-                        onchange="state.t6Status = this.value; renderStep();"
-                        class="w-full bg-white border border-amber-400 rounded px-2 py-1.5 text-xs font-semibold outline-none focus:ring-2 focus:ring-hctm-amber"
-                      >
-                        <option value="" ${state.t6Status === '' ? 'selected' : ''}>-- Choose status --</option>
-                        <option value="Yes" ${state.t6Status === 'Yes' ? 'selected' : ''}>Yes</option>
-                        <option value="No yet" ${state.t6Status === 'No yet' ? 'selected' : ''}>No yet</option>
-                        <option value="To other ward" ${state.t6Status === 'To other ward' ? 'selected' : ''}>To other ward</option>
+                    <td class="p-1.5 font-medium">No Pendaftaran / <em>RN</em></td>
+                    <td class="p-0" colspan="3">
+                      <input type="text" value="${state.form.rn}" oninput="updateFormField('rn', this.value)" class="w-full px-2 py-1 font-semibold text-center focus:outline-none focus:bg-blue-50">
+                    </td>
+                    <td class="p-1.5 font-medium">Ubat / <em>Drug</em></td>
+                    <td class="p-0">
+                      <select onchange="updateFormField('drug', this.value)" class="w-full px-2 py-1 text-center font-semibold bg-white focus:outline-none focus:bg-blue-50">
+                        ${DRUGS.map(d => `<option ${state.form.drug===d?'selected':''}>${d}</option>`).join('')}
                       </select>
                     </td>
-                    <td></td>
                   </tr>
                   <tr>
-                    <td class="sheet-header-cell">7</td>
-                    <td></td>
-                    <td class="bg-[#D9EAD3] p-2">
-                      <select
-                        onchange="state.t7Month = this.value; renderStep();"
-                        class="w-full bg-white border border-emerald-400 rounded px-2 py-1.5 text-xs font-semibold outline-none focus:ring-2 focus:ring-hctm-emerald"
-                      >
-                        ${months.map(m => `<option value="${m}" ${state.t7Month === m ? 'selected' : ''}>${m}</option>`).join('')}
+                    <td class="p-1.5 font-medium">Umur / <em>Age</em></td>
+                    <td class="p-0" colspan="3">
+                      <input type="number" value="${state.form.age}" oninput="updateFormField('age', this.value)" class="w-full px-2 py-1 text-center font-semibold focus:outline-none focus:bg-blue-50">
+                    </td>
+                    <td class="p-1.5 font-medium bg-blue-50">Tarikh / <em>Date</em> *</td>
+                    <td class="p-1 bg-blue-50 pulse-ring">
+                      <div class="flex items-center justify-center gap-1">
+                        <input type="text" value="${state.form.date}" oninput="updateFormField('date', this.value)" placeholder="dd/mm/yyyy" class="w-24 px-1 py-0.5 text-center font-bold bg-white border border-blue-300 rounded text-xs focus:outline-none">
+                        <label class="relative cursor-pointer p-1 rounded hover:bg-blue-100" title="Open dropdown calendar">
+                          <span class="text-sm">📅</span>
+                          <input type="date" value="${isoMain}" onchange="updateFormDatePicker('date', this.value)" class="absolute inset-0 opacity-0 cursor-pointer">
+                        </label>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="p-1.5 font-medium">Jantina / <em>Gender</em></td>
+                    <td class="p-0" colspan="3">
+                      <select onchange="updateFormField('gender', this.value)" class="w-full px-2 py-1 text-center font-semibold bg-white focus:outline-none">
+                        <option ${state.form.gender==='P / F'?'selected':''}>P / F</option>
+                        <option ${state.form.gender==='L / M'?'selected':''}>L / M</option>
                       </select>
                     </td>
-                    <td></td>
+                    <td class="p-1.5 font-medium" rowspan="3">Diagnosa / <em>Diagnosis</em></td>
+                    <td class="p-0" rowspan="3">
+                      <textarea rows="3" oninput="updateFormField('diagnosis', this.value)" class="w-full h-full px-2 py-1 text-xs focus:outline-none focus:bg-blue-50 resize-none">${state.form.diagnosis}</textarea>
+                    </td>
                   </tr>
                   <tr>
-                    <td class="sheet-header-cell">8</td>
-                    <td></td>
-                    <td class="p-2 text-center">
-                      <button onclick="openVancoFormModal('CHOO, YEE YOON', 'M742043')" class="text-hctm-blue underline font-semibold text-xs hover:text-sky-800">
-                        Vanco steward form
-                      </button>
+                    <td class="p-1.5 font-medium">Wad/Katil <em>Ward/Bed</em></td>
+                    <td class="p-1 text-center" colspan="3">
+                      <select onchange="updateFormField('ward', this.value)" class="px-2 py-0.5 rounded bg-gray-100 border border-gray-300 font-semibold text-xs">
+                        ${WARDS.map(w => `<option ${state.form.ward===w?'selected':''}>${w}</option>`).join('')}
+                      </select>
                     </td>
-                    <td></td>
+                  </tr>
+                  <tr>
+                    <td class="p-1.5 font-medium">Berat Badan (kg)</td>
+                    <td class="p-0" colspan="3">
+                      <input type="text" value="${state.form.weight}" oninput="updateFormField('weight', this.value)" class="w-full px-2 py-1 text-center font-semibold focus:outline-none focus:bg-blue-50">
+                    </td>
+                  </tr>
+                  <tr class="bg-gray-300 font-bold"><td colspan="6" class="p-1 px-2">PENSAMPELAN / <em>SAMPLING</em> (Editable + Calendar Date Pickers)</td></tr>
+                  <tr>
+                    <td class="p-1.5 font-medium">Tarikh / <em>Date</em></td>
+                    ${state.form.sampling.map((s, idx) => `
+                      <td class="p-1" colspan="${idx===2?3:1}">
+                        <div class="flex items-center justify-center gap-0.5">
+                          <input type="text" value="${s.date}" oninput="updateSamplingField(${idx},'date',this.value)" placeholder="dd/mm/yyyy" class="w-20 px-1 py-0.5 text-center border border-gray-200 rounded text-[11px] font-medium">
+                          <label class="relative cursor-pointer p-0.5 hover:bg-gray-100 rounded" title="Pick date">
+                            <span class="text-xs">📅</span>
+                            <input type="date" value="${ddmmyyyyToISO(s.date)}" onchange="updateSamplingDatePicker(${idx}, this.value)" class="absolute inset-0 opacity-0 cursor-pointer">
+                          </label>
+                        </div>
+                      </td>
+                    `).join('')}
+                  </tr>
+                  <tr>
+                    <td class="p-1.5 font-medium">Ubat / <em>Drug</em></td>
+                    ${state.form.sampling.map((s, idx) => `
+                      <td class="p-0" colspan="${idx===2?3:1}">
+                        <select onchange="updateSamplingField(${idx},'drug',this.value)" class="w-full px-1 py-1 text-center text-[11px] bg-white">
+                          <option ${s.drug==='-'?'selected':''}>-</option>
+                          ${DRUGS.map(d => `<option ${s.drug===d?'selected':''}>${d}</option>`).join('')}
+                        </select>
+                      </td>
+                    `).join('')}
+                  </tr>
+                  <tr>
+                    <td class="p-1.5 font-medium">Dos / Selang</td>
+                    ${state.form.sampling.map((s, idx) => `
+                      <td class="p-0" colspan="${idx===2?3:1}">
+                        <input value="${s.dose}" oninput="updateSamplingField(${idx},'dose',this.value)" class="w-full px-1 py-1 text-center text-[11px] focus:outline-none focus:bg-blue-50">
+                      </td>
+                    `).join('')}
+                  </tr>
+                  <tr>
+                    <td class="p-1.5 font-medium">Waktu Dos / <em>Time</em></td>
+                    ${state.form.sampling.map((s, idx) => `
+                      <td class="p-0" colspan="${idx===2?3:1}">
+                        <input value="${s.time}" oninput="updateSamplingField(${idx},'time',this.value)" class="w-full px-1 py-1 text-center text-[11px] focus:outline-none focus:bg-blue-50">
+                      </td>
+                    `).join('')}
+                  </tr>
+                  <tr class="thick-box">
+                    <td class="p-1.5 font-medium">Paras Maksimum / <em>Peak</em></td>
+                    ${state.form.sampling.map((s, idx) => `
+                      <td class="p-0" colspan="${idx===2?3:1}">
+                        <input value="${s.peak}" oninput="updateSamplingField(${idx},'peak',this.value)" class="w-full px-1 py-1 text-center text-[11px] font-semibold focus:outline-none focus:bg-blue-50">
+                      </td>
+                    `).join('')}
+                  </tr>
+                  <tr class="thick-box">
+                    <td class="p-1.5 font-medium">Paras Minimum / <em>Trough</em></td>
+                    ${state.form.sampling.map((s, idx) => `
+                      <td class="p-0" colspan="${idx===2?3:1}">
+                        <input value="${s.trough}" oninput="updateSamplingField(${idx},'trough',this.value)" class="w-full px-1 py-1 text-center text-[11px] font-bold text-blue-700 focus:outline-none focus:bg-blue-50">
+                      </td>
+                    `).join('')}
                   </tr>
                 </tbody>
               </table>
             </div>
-          </div>
 
-          <!-- Status Preview & Rules -->
-          <div class="md:col-span-6 space-y-4">
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-              <h3 class="text-sm font-bold text-hctm-navy mb-2">Your Selection Status</h3>
-              <div class="space-y-2 text-xs">
-                <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                  <span class="text-slate-600">Cell T6 (Transfer Status):</span>
-                  <span class="font-bold px-2 py-0.5 rounded ${state.t6Status === 'Yes' ? 'bg-emerald-100 text-emerald-800' : state.t6Status ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-600'}">
-                    ${state.t6Status || 'Not selected'}
-                  </span>
-                </div>
-                <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                  <span class="text-slate-600">Cell T7 (Month of Stat):</span>
-                  <span class="font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">${state.t7Month}</span>
-                </div>
+            <!-- Right: Yellow Stat Box (Column T) -->
+            <div class="w-56 shrink-0 border-2 border-gray-300 rounded-lg overflow-hidden shadow-sm">
+              <div class="bg-[#f8f9fa] border-b border-gray-300 px-2 py-1 text-[10px] font-bold text-gray-600 text-center">Column T</div>
+              <div class="bg-[#ffff00] p-2.5 text-[11px] font-bold text-gray-900 border-b border-gray-300">
+                Transferred to Master sheet? and the month for stat
               </div>
-              ${state.t6Status === 'Yes' ? `
-                <div class="mt-3 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-                  <i class="fa-solid fa-circle-check text-hctm-emerald"></i> Ready for Master sheet consolidation for ${state.t7Month}!
-                </div>
-              ` : `
-                <div class="mt-3 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2">
-                  <i class="fa-solid fa-circle-info text-hctm-amber mt-0.5"></i>
-                  <span>Select <strong>"Yes"</strong> in Cell T6 before transferring to the Master sheet.</span>
-                </div>
-              `}
-            </div>
-
-            <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs text-sky-900 space-y-1.5">
-              <p class="font-bold"><i class="fa-solid fa-notes-medical text-hctm-blue mr-1"></i> Vancomycin Cases Reminder</p>
-              <p>For Vancomycin cases, click the <strong>Vanco steward form</strong> link right below Row 7 to fill in Name, RN, start date &amp; Ward.</p>
+              <div class="p-2 bg-[#fce4d6] border-b border-gray-300">
+                <div class="text-[10px] font-semibold text-gray-700 mb-1">Cell T6</div>
+                <select onchange="state.form.transferred=this.value;" class="w-full p-1 rounded border border-gray-400 bg-white text-xs font-bold">
+                  <option ${state.form.transferred==='No yet'?'selected':''}>No yet</option>
+                  <option ${state.form.transferred==='Yes'?'selected':''}>Yes</option>
+                  <option ${state.form.transferred==='To other ward'?'selected':''}>To other ward</option>
+                </select>
+              </div>
+              <div class="p-2 bg-[#d9ead3] border-b border-gray-300">
+                <div class="text-[10px] font-semibold text-gray-700 mb-1">Cell T7</div>
+                <select onchange="state.form.month=this.value;" class="w-full p-1 rounded border border-gray-400 bg-white text-xs font-bold">
+                  ${MONTHS.map(m => `<option ${state.form.month===m?'selected':''}>${m}</option>`).join('')}
+                </select>
+              </div>
+              <div class="p-2.5 bg-white text-center">
+                <button onclick="goToStep(4)" class="text-xs font-bold text-[#1a73e8] underline hover:text-blue-900 pulse-ring px-2 py-1 rounded">
+                  Vanco steward form →
+                </button>
+                <div class="text-[10px] text-gray-500 mt-1">Fill before running Apps Script!</div>
+              </div>
             </div>
           </div>
         </div>
+        ${sheetsBottomTabs('PATIENT')}
       `;
     }
 
-    // STEP 4: Configure & Copy Your Sheet ID
+    // STEP 4: Fillable Vancomycin Stewardship Google Form (BEFORE Apps Script!)
+    function autoFillVancoForm() {
+      const rn = (state.form.rn || '').trim().toUpperCase();
+      const first = rn.charAt(0);
+      state.steward.month = state.form.month;
+      state.steward.name = state.form.name;
+      state.steward.rnPrefix = ['M','N','Q'].includes(first) ? first : 'M';
+      state.steward.rnNumber = rn.replace(/^[MNQ]/i, '');
+      state.steward.ward = state.form.ward;
+      state.steward.startDate = state.form.date;
+      state.steward.diagnosis = state.form.diagnosis;
+      showToast('Auto-filled live patient data from Step 3 TDM Form!');
+      renderWorkspace();
+    }
+
+    function submitVancoForm(e) {
+      e.preventDefault();
+      if (!state.steward.month || !state.steward.rnNumber || !state.steward.startDate) {
+        showToast('Please fill all required (*) fields!', '⚠️');
+        return;
+      }
+      state.steward.submitted = true;
+      state.steward.submittedAt = new Date().toLocaleTimeString();
+      showToast('TDM_Vanco Stewardship 2026 Form submitted! Ready for Apps Script.');
+      renderBadges();
+      renderWorkspace();
+    }
+
     function renderStep4() {
       return `
-        ${stepHeader(4, 'Configure & Copy Your Sheet ID', 'Grab the unique Spreadsheet ID from your Google Sheets URL bar and paste it into Line 3 of the Apps Script.')}
-
-        <!-- Interactive Browser URL Bar Mockup -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Click the highlighted Sheet ID to copy it</p>
-          <div class="bg-slate-900 text-slate-200 rounded-xl p-3 flex items-center gap-2 overflow-x-auto font-mono text-xs sm:text-sm">
-            <i class="fa-solid fa-lock text-emerald-400 text-xs shrink-0"></i>
-            <span class="whitespace-nowrap">
-              <span class="text-slate-400">https://docs.google.com/spreadsheets/d/</span><button
-                onclick="copyTextFallback('${SAMPLE_SHEET_ID}')"
-                title="Click to copy Sheet ID"
-                class="bg-hctm-amber/30 hover:bg-hctm-amber/50 border-2 border-hctm-amber text-amber-200 font-bold px-2 py-0.5 rounded cursor-pointer transition"
-              >${SAMPLE_SHEET_ID}</button><span class="text-slate-400">/edit?gid=2137958954</span>
-            </span>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="copyTextFallback('${SAMPLE_SHEET_ID}')" class="inline-flex items-center gap-1.5 bg-hctm-amber hover:bg-amber-600 text-hctm-navy font-semibold text-xs px-3 py-1.5 rounded-lg transition">
-              <i class="fa-regular fa-copy"></i> Copy Sheet ID
-            </button>
-            <button onclick="document.getElementById('sheet-id-input').value='${SAMPLE_SHEET_ID}'; validatePastedId('${SAMPLE_SHEET_ID}');" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs px-3 py-1.5 rounded-lg transition">
-              <i class="fa-solid fa-paste"></i> Auto-Paste into Line 3
-            </button>
-          </div>
-        </div>
-
-        <!-- Mock Apps Script Editor Copy-Paste Lab -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="bg-slate-100 border-b border-slate-200 px-4 py-2 flex items-center justify-between text-xs font-semibold text-slate-700">
-            <span><i class="fa-solid fa-code text-hctm-blue mr-1.5"></i> TDM stat.gs — Copy-Paste Lab</span>
-            <span class="text-[11px] font-mono text-slate-500">Line 3</span>
-          </div>
-          <div class="p-4 bg-[#FAFAFA] font-mono text-xs sm:text-sm space-y-1.5 overflow-x-auto">
-            <div class="flex gap-3 text-slate-500">
-              <span class="w-5 text-right select-none text-slate-400">1</span>
-              <span><span class="text-blue-600">function</span> consolidateTabs_ROW14_CHOICES_WITH_COLUMN_COUNTS() {</span>
-            </div>
-            <div class="flex gap-3">
-              <span class="w-5 text-right select-none text-slate-400">2</span>
-              <span></span>
-            </div>
-            <div class="flex items-center gap-3 bg-sky-50 border border-sky-200 rounded-lg px-2 py-1.5 -mx-2">
-              <span class="w-5 text-right select-none text-hctm-blue font-bold">3</span>
-              <div class="flex items-center flex-wrap gap-1 flex-1 min-w-[260px]">
-                <span class="text-blue-600">const</span>
-                <span>spreadsheetId =</span>
-                <span class="text-emerald-700">"</span>
-                <input
-                  id="sheet-id-input"
-                  type="text"
-                  value="${state.pastedSheetId}"
-                  oninput="validatePastedId(this.value)"
-                  placeholder="PASTE_YOUR_SHEET_ID_HERE"
-                  class="flex-1 min-w-[220px] bg-white border border-hctm-blue rounded px-2 py-1 text-xs font-mono text-rose-700 outline-none focus:ring-2 focus:ring-hctm-blue"
-                />
-                <span class="text-emerald-700">";</span>
+        <div class="flex-1 overflow-y-auto bg-[#fdf2e1] p-4 sm:p-6">
+          <div class="max-w-xl mx-auto">
+            <!-- Helper Bar -->
+            <div class="mb-3 bg-white/90 border border-amber-300 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+              <div class="text-xs text-amber-950 font-medium">
+                <strong>Step 4 (Before Apps Script):</strong> Complete this stewardship form for Vancomycin cases.
               </div>
+              <button onclick="autoFillVancoForm()" class="px-3 py-1.5 rounded-full bg-[#1a73e8] text-white text-xs font-semibold hover:bg-[#1557b0] shadow-sm pulse-ring">
+                ✨ Auto-Fill from TDM Form
+              </button>
             </div>
-            <div class="flex gap-3 text-slate-500">
-              <span class="w-5 text-right select-none text-slate-400">4</span>
-              <span><span class="text-blue-600">const</span> ss = <span class="text-pink-700">SpreadsheetApp</span>.openById(spreadsheetId);</span>
-            </div>
-            <div class="flex gap-3 text-slate-500">
-              <span class="w-5 text-right select-none text-slate-400">5</span>
-              <span><span class="text-blue-600">const</span> masterName = <span class="text-emerald-700">"Master_Consolidated"</span>;</span>
-            </div>
-          </div>
-          <div class="px-4 pb-4">
-            <div id="sheet-id-feedback"></div>
+
+            ${state.steward.submitted ? `
+              <div class="bg-white rounded-xl border-t-8 border-[#0f9d58] p-5 shadow-md mb-4">
+                <div class="flex items-center gap-2 text-[#137333] font-bold text-base mb-1">✓ Response recorded!</div>
+                <p class="text-xs text-gray-600 mb-3">
+                  <strong>${state.steward.name || state.form.name}</strong> (${state.steward.rnPrefix}${state.steward.rnNumber}) &bull; ${state.steward.ward} &bull; Start: <strong>${state.steward.startDate}</strong> &bull; Submitted at ${state.steward.submittedAt}.
+                </p>
+                <div class="flex gap-2">
+                  <button onclick="state.steward.submitted=false; renderWorkspace();" class="px-3 py-1.5 text-xs border border-gray-300 rounded-lg hover:bg-gray-50">Edit Response</button>
+                  <button onclick="goToStep(5)" class="px-4 py-1.5 text-xs font-semibold bg-[#1a73e8] text-white rounded-lg hover:bg-[#1557b0]">Proceed to Step 5: Apps Script →</button>
+                </div>
+              </div>
+            ` : ''}
+
+            <form onsubmit="submitVancoForm(event)" class="space-y-3">
+              <div class="bg-white rounded-lg border-t-8 border-[#f59e0b] p-5 shadow-sm">
+                <h2 class="text-xl font-medium text-gray-900">TDM_Vanco Stewardship 2026</h2>
+                <p class="text-xs text-gray-600 mt-1">lydiagan@hctm.ukm.edu.my</p>
+                <p class="text-[11px] text-red-600 mt-2">* Indicates required question</p>
+              </div>
+
+              <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200 text-xs">
+                <div class="font-medium text-gray-900 mb-2">Email <span class="text-red-600">*</span></div>
+                <label class="flex items-center gap-2 text-gray-700 cursor-pointer">
+                  <input type="checkbox" ${state.steward.emailChecked?'checked':''} onchange="state.steward.emailChecked=this.checked" class="w-4 h-4 accent-[#f59e0b]">
+                  Record lydiagan@hctm.ukm.edu.my as the email to be included with my response
+                </label>
+              </div>
+
+              <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200 text-xs">
+                <label class="block font-medium text-gray-900 mb-2">month <span class="text-red-600">*</span></label>
+                <select onchange="state.steward.month=this.value" class="w-56 px-3 py-2 border border-gray-300 rounded bg-white text-xs">
+                  ${MONTHS.map(m => `<option ${state.steward.month===m?'selected':''}>${m}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200 text-xs">
+                <label class="block font-medium text-gray-900 mb-2">NAME</label>
+                <input type="text" value="${state.steward.name}" oninput="state.steward.name=this.value" placeholder="Your answer" class="w-full border-b border-gray-300 focus:border-[#f59e0b] py-1.5 text-sm focus:outline-none">
+              </div>
+
+              <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200 text-xs">
+                <div class="font-medium text-gray-900 mb-2">RN <span class="text-red-600">*</span></div>
+                <div class="space-y-1.5">
+                  ${['M','N','Q'].map(p => `
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input type="radio" name="rnPref" value="${p}" ${state.steward.rnPrefix===p?'checked':''} onchange="state.steward.rnPrefix='${p}'" class="accent-[#f59e0b]"> ${p}
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200 text-xs">
+                <label class="block font-medium text-gray-900 mb-2">RN (number) <span class="text-red-600">*</span></label>
+                <input type="text" value="${state.steward.rnNumber}" oninput="state.steward.rnNumber=this.value" placeholder="e.g. 742043" class="w-full border-b border-gray-300 focus:border-[#f59e0b] py-1.5 text-sm focus:outline-none">
+              </div>
+
+              <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200 text-xs">
+                <label class="block font-medium text-gray-900 mb-2">Ward <span class="text-red-600">*</span></label>
+                <select onchange="state.steward.ward=this.value" class="w-56 px-3 py-2 border border-gray-300 rounded bg-white text-xs">
+                  ${WARDS.map(w => `<option ${state.steward.ward===w?'selected':''}>${w}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200 text-xs">
+                <label class="block font-medium text-gray-900 mb-2">Start Date (dd/mm/yyyy) <span class="text-red-600">*</span></label>
+                <div class="flex items-center gap-2">
+                  <input type="text" value="${state.steward.startDate}" oninput="state.steward.startDate=this.value" placeholder="dd/mm/yyyy" class="w-40 px-2.5 py-1.5 border border-gray-300 rounded text-xs font-medium">
+                  <label class="relative cursor-pointer px-2.5 py-1.5 border border-gray-300 rounded hover:bg-gray-50 flex items-center gap-1">
+                    <span>📅</span> Pick Date
+                    <input type="date" value="${ddmmyyyyToISO(state.steward.startDate)}" onchange="state.steward.startDate=isoToDDMMYYYY(this.value); renderWorkspace();" class="absolute inset-0 opacity-0 cursor-pointer">
+                  </label>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-lg p-4 shadow-sm border border-gray-200 text-xs">
+                <label class="block font-medium text-gray-900 mb-2">Indication / Diagnosis</label>
+                <input type="text" value="${state.steward.diagnosis}" oninput="state.steward.diagnosis=this.value" placeholder="e.g. Presumed CRBSI" class="w-full border-b border-gray-300 focus:border-[#f59e0b] py-1.5 text-sm focus:outline-none">
+              </div>
+
+              <div class="flex items-center justify-between pt-2">
+                <button type="submit" class="px-6 py-2 bg-[#f59e0b] hover:bg-[#d97706] text-white font-semibold text-xs rounded shadow-sm">Submit</button>
+                <span class="text-[11px] text-gray-500">Submitted record syncs into Master_Consolidated</span>
+              </div>
+            </form>
           </div>
         </div>
       `;
     }
 
-    // STEP 5: Run Google Apps Script & Authorize Permissions
-    function runScriptSimulation() {
-      if (state.scriptStage === 'idle') {
-        state.scriptStage = 'auth_prompt';
-        renderStep();
-      } else if (state.scriptStage === 'auth_prompt') {
-        state.scriptStage = 'oauth';
-        renderStep();
-      } else if (state.scriptStage === 'oauth') {
-        state.scriptStage = 'running';
-        renderStep();
-        setTimeout(() => {
-          state.scriptStage = 'done';
-          state.completedSteps.add(5);
-          updateProgressUI();
-          renderStep();
-          showToast('Apps Script execution completed!', 'success');
-        }, 1800);
-      }
+    // STEP 5: Extensions -> Apps Script & Editable Spreadsheet ID
+    function pasteSheetId() {
+      state.sheetIdInput = REAL_SHEET_ID;
+      state.sheetIdPasted = true;
+      showToast('Sheet ID copied and pasted into line 3!');
+      renderWorkspace();
     }
 
     function renderStep5() {
+      const matched = state.sheetIdInput.trim() === REAL_SHEET_ID;
       return `
-        ${stepHeader(5, 'Run Google Apps Script & Authorize', 'Click Extensions → Apps Script, run the consolidation script, and approve permissions on your first run.')}
-
-        <!-- Top Menu Path -->
-        <div class="bg-white rounded-xl border border-slate-200 px-4 py-2.5 flex items-center gap-2 text-xs text-slate-700 shadow-sm">
-          <i class="fa-solid fa-file-excel text-emerald-600"></i>
-          <span>File</span>
-          <span>Edit</span>
-          <span>View</span>
-          <span>Insert</span>
-          <span class="bg-sky-100 text-hctm-blue font-bold px-2 py-0.5 rounded">Extensions <i class="fa-solid fa-arrow-right mx-1 text-[10px]"></i> Apps Script</span>
+        ${sheetsTopChrome('TDM ISO Form clerking Med 7 2026', true)}
+        <div class="bg-[#e9eef6] border-b border-gray-300 px-3 py-2 flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-gray-500">🔒</span>
+          <div class="bg-white border border-gray-300 rounded-full px-3 py-1 flex items-center gap-0.5 overflow-x-auto flex-1 min-w-[260px]">
+            <span class="text-gray-500">docs.google.com/spreadsheets/d/</span>
+            <span class="bg-amber-200 text-amber-950 font-bold mono px-1 rounded pulse-amber">${REAL_SHEET_ID}</span>
+            <span class="text-gray-500">/edit?gid=2137958954</span>
+          </div>
+          <button onclick="pasteSheetId()" class="px-3 py-1.5 rounded-full bg-[#1a73e8] text-white font-semibold hover:bg-[#1557b0] shadow-sm">
+            Copy & Paste Sheet ID →
+          </button>
         </div>
 
-        <!-- Apps Script Editor Mockup -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between flex-wrap gap-2 bg-slate-50">
+        <div class="flex-1 flex flex-col bg-white">
+          <div class="flex items-center justify-between border-b border-gray-200 px-4 py-2">
             <div class="flex items-center gap-2">
-              <i class="fa-solid fa-code text-hctm-blue text-lg"></i>
-              <span class="font-bold text-slate-800 text-sm">Apps Script • TDM stat</span>
-              <span class="text-xs text-slate-500 font-mono hidden sm:inline">TDM stat.gs</span>
+              <span class="font-semibold text-gray-800 text-sm">Apps Script</span>
+              <span class="text-gray-400">|</span>
+              <span class="text-sm text-gray-700">TDM stat.gs</span>
             </div>
-            <div class="flex items-center gap-2">
-              <button
-                onclick="state.scriptStage = 'idle'; renderStep();"
-                class="text-xs text-slate-500 hover:text-slate-700 px-2 py-1"
-              >Reset</button>
-              <button
-                onclick="runScriptSimulation()"
-                ${state.scriptStage === 'running' ? 'disabled' : ''}
-                class="inline-flex items-center gap-1.5 bg-hctm-blue hover:bg-sky-700 disabled:opacity-50 text-white text-xs font-semibold px-4 py-1.5 rounded-lg transition shadow-sm"
-              >
-                <i class="fa-solid fa-play"></i>
-                <span>${state.scriptStage === 'done' ? 'Run Again' : 'Run'}</span>
-              </button>
-            </div>
+            <button onclick="goToStep(6)" class="px-4 py-1.5 rounded-md bg-[#1a73e8] text-white text-xs font-semibold hover:bg-[#1557b0]">Next: Run Script →</button>
           </div>
-
-          <div class="p-4 sm:p-5 relative min-h-[260px] flex flex-col justify-between bg-[#F8FAFC]">
-            <!-- Simulated Code -->
-            <pre class="font-mono text-[11px] sm:text-xs text-slate-700 leading-relaxed overflow-x-auto"><code>1  <span class="text-blue-600">function</span> consolidateTabs_ROW14_CHOICES_WITH_COLUMN_COUNTS() {
-2    <span class="text-blue-600">const</span> spreadsheetId = <span class="text-rose-700">"16gGpQq2l57blednciMRKSUKc4wC6vIEnbU_jFZ-UpnM"</span>;
-3    <span class="text-blue-600">const</span> ss = <span class="text-pink-700">SpreadsheetApp</span>.openById(spreadsheetId);
-4    <span class="text-blue-600">const</span> masterName = <span class="text-emerald-700">"Master_Consolidated"</span>;
-5    ...
-6  }</code></pre>
-
-            <!-- Interactive Stage Overlays -->
-            ${state.scriptStage === 'auth_prompt' ? `
-              <div class="mt-4 bg-white border-2 border-hctm-blue rounded-xl p-5 shadow-lg max-w-md mx-auto w-full text-center space-y-3">
-                <h4 class="text-base font-bold text-slate-900">Authorisation required</h4>
-                <p class="text-xs text-slate-600">This app might not work as expected without providing all requested permissions.</p>
-                <div class="flex justify-center gap-2">
-                  <button onclick="state.scriptStage='idle'; renderStep();" class="px-4 py-1.5 text-xs font-semibold text-hctm-blue border border-slate-300 rounded-full">Cancel</button>
-                  <button onclick="runScriptSimulation()" class="px-4 py-1.5 text-xs font-semibold bg-hctm-blue text-white rounded-full hover:bg-sky-700">Review permissions</button>
-                </div>
+          <div class="flex flex-1 min-h-[300px]">
+            <div class="w-40 border-r border-gray-200 bg-[#f8f9fa] p-2 text-xs hidden sm:block">
+              <div class="font-semibold text-gray-600 px-2 py-1">Files</div>
+              <div class="px-2 py-1.5 rounded bg-blue-100 text-[#1a73e8] font-semibold">TDM stat.gs</div>
+            </div>
+            <div class="flex-1 p-4 mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+              <div><span class="text-gray-400 mr-4">1</span><span class="text-blue-700">function</span> consolidateTabs_ROW14_CHOICES_WITH_COLUMN_COUNTS() {</div>
+              <div><span class="text-gray-400 mr-4">2</span></div>
+              <div class="flex items-center gap-1 flex-wrap my-1">
+                <span class="text-gray-400 mr-3">3</span>
+                <span class="text-blue-700">const</span> spreadsheetId = "<input type="text" value="${state.sheetIdInput}" oninput="state.sheetIdInput=this.value; state.sheetIdPasted=(this.value.trim()===REAL_SHEET_ID);" class="mono text-xs sm:text-sm px-1.5 py-0.5 border rounded w-80 sm:w-96 ${matched ? 'bg-green-50 border-green-500 text-green-800 font-bold' : 'bg-red-50 border-red-400 text-red-700 font-bold'}">";
+                ${matched ? '<span class="text-xs font-sans font-semibold text-green-700">✓ ID Matched</span>' : ''}
               </div>
-            ` : ''}
-
-            ${state.scriptStage === 'oauth' ? `
-              <div class="mt-4 bg-slate-900 text-white rounded-xl p-5 shadow-lg max-w-md mx-auto w-full space-y-3">
-                <p class="text-xs text-slate-400">Sign in – Google accounts</p>
-                <h4 class="text-sm font-bold">When you allow this access, <span class="text-sky-400">TDM stat</span> will be able to:</h4>
-                <ul class="text-xs text-slate-300 list-disc list-inside space-y-1">
-                  <li>See, edit, create and delete all your Google Sheets spreadsheets.</li>
-                </ul>
-                <div class="flex justify-end gap-2 pt-2">
-                  <button onclick="state.scriptStage='idle'; renderStep();" class="px-4 py-1.5 text-xs font-semibold border border-slate-600 rounded-full">Cancel</button>
-                  <button onclick="runScriptSimulation()" class="px-4 py-1.5 text-xs font-semibold bg-sky-500 text-slate-900 rounded-full hover:bg-sky-400">Continue</button>
-                </div>
-              </div>
-            ` : ''}
-
-            ${state.scriptStage === 'running' ? `
-              <div class="mt-4 bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center gap-3 text-xs text-slate-700">
-                <i class="fa-solid fa-spinner fa-spin text-hctm-blue text-lg"></i>
-                <div>
-                  <p class="font-bold">Execution log: Execution started...</p>
-                  <p class="text-slate-500">Wait until execution finishes before closing the tab.</p>
-                </div>
-              </div>
-            ` : ''}
-
-            ${state.scriptStage === 'done' ? `
-              <div class="mt-4 bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-center gap-3 text-xs text-emerald-900">
-                <i class="fa-solid fa-circle-check text-hctm-emerald text-lg"></i>
-                <div>
-                  <p class="font-bold">Execution log: Execution completed</p>
-                  <p>All patient tabs have been consolidated into <strong>Master_Consolidated</strong>!</p>
-                </div>
-              </div>
-            ` : ''}
+              <div><span class="text-gray-400 mr-4">4</span>  <span class="text-blue-700">const</span> ss = <span class="text-pink-700">SpreadsheetApp</span>.openById(spreadsheetId);</div>
+              <div><span class="text-gray-400 mr-4">5</span>  <span class="text-blue-700">const</span> sheets = ss.getSheets();</div>
+              <div><span class="text-gray-400 mr-4">6</span>  <span class="text-blue-700">const</span> masterName = <span class="text-green-700">"Master_Consolidated"</span>;</div>
+            </div>
           </div>
         </div>
       `;
     }
 
-    // STEP 6: Verify in Master_Consolidated & Vancomycin Stewardship Form
+    // STEP 6: Run & Authorisation
+    function triggerRunAuth() {
+      openModal(`
+        <div class="p-6 text-center">
+          <h3 class="text-lg font-medium text-gray-900 mb-2">Authorisation required</h3>
+          <p class="text-xs text-gray-600 mb-6">This app might not work as expected without providing all requested permissions.</p>
+          <div class="flex justify-center gap-3">
+            <button onclick="closeModal()" class="px-5 py-2 text-xs font-medium border border-gray-300 rounded-full hover:bg-gray-50">Cancel</button>
+            <button onclick="openConsentModal()" class="px-5 py-2 text-xs font-semibold bg-[#1a73e8] text-white rounded-full hover:bg-[#1557b0]">Review permissions</button>
+          </div>
+        </div>
+      `);
+    }
+    function openConsentModal() {
+      openModal(`
+        <div class="bg-[#202124] text-white p-6">
+          <h3 class="text-lg font-medium mb-1">TDM stat wants access to your Google Account</h3>
+          <p class="text-xs text-gray-300 mb-4">lydiagan@hctm.ukm.edu.my</p>
+          <div class="bg-gray-800 rounded-lg p-3 text-xs text-gray-200 mb-5">• See, edit, create and delete all your Google Sheets spreadsheets.</div>
+          <div class="flex justify-end gap-3">
+            <button onclick="closeModal()" class="px-5 py-2 text-xs rounded-full border border-gray-500 text-gray-200">Cancel</button>
+            <button onclick="closeModal(); runExecutionLog();" class="px-5 py-2 text-xs font-semibold rounded-full bg-[#8ab4f8] text-[#202124] hover:bg-[#aecbfa]">Continue</button>
+          </div>
+        </div>
+      `);
+    }
+    function runExecutionLog() {
+      state.scriptExecuted = true;
+      renderBadges();
+      renderWorkspace();
+      showToast('Execution completed successfully!');
+    }
     function renderStep6() {
-      const rows = [
-        { tab: 'MD AKHIR, ABDULLAH', name: 'MD AKHIR, ABDULLAH', rn: 'M929432', month: 'September', ward: 'Med 7', drug: 'Vancomycin', date: '2026-09-02', status: 'No yet', statMonth: 'September', vanco: true },
-        { tab: 'THAVARAJAH, SUPPI', name: 'THAVARAJAH, SUPPI', rn: 'M511766', month: 'September', ward: 'Med 7', drug: 'Sodium Valproate', date: '2026-09-03', status: 'No yet', statMonth: 'September', vanco: false },
-        { tab: 'Kamaruzaman Zainal', name: 'Kamaruzaman Zainal', rn: 'M604461', month: 'November', ward: 'Med 7', drug: 'Vancomycin', date: '2026-11-03', status: 'Yes', statMonth: 'November', vanco: true },
-        { tab: 'Rosnani Mohd Noor', name: 'Rosnani Mohd Noor', rn: 'N928013', month: 'Disember', ward: 'Med 7', drug: 'Vancomycin', date: '2026-12-10', status: 'Yes', statMonth: 'Disember', vanco: true },
-        { tab: 'Wong Kwee Pin', name: 'Wong Kwee Pin', rn: 'N642978', month: 'Disember', ward: 'Med 7', drug: 'Sodium Valproate', date: '2026-12-10', status: 'Yes', statMonth: 'Disember', vanco: false }
-      ];
-      const filtered = state.filterVancoOnly ? rows.filter(r => r.vanco) : rows;
-
       return `
-        ${stepHeader(6, 'Verify in Master_Consolidated & Vanco Form', 'Check the consolidated table after running the script. For Vancomycin cases, click "Open Form" to submit the Stewardship form.')}
-
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="bg-slate-50 border-b border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 text-xs font-bold text-hctm-navy">
-              <i class="fa-solid fa-table text-emerald-600"></i>
-              <span>Tab: Master_Consolidated</span>
+        <div class="flex-1 flex flex-col bg-white">
+          <div class="flex items-center justify-between border-b border-gray-200 px-4 py-2">
+            <div class="font-semibold text-gray-800 text-sm">Apps Script &bull; TDM stat.gs</div>
+            <button onclick="triggerRunAuth()" class="px-4 py-1.5 rounded-md bg-[#1a73e8] text-white text-xs font-semibold pulse-ring shadow-sm">▶ Run</button>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-3">
+            <div class="text-xs text-gray-600">Click <strong>▶ Run</strong> above to trigger Google Authorisation and consolidate <strong>${state.form.name}</strong> into <code>Master_Consolidated</code>.</div>
+            <div class="border border-gray-300 rounded-lg overflow-hidden flex-1 flex flex-col">
+              <div class="bg-[#f8f9fa] border-b border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700">Execution log</div>
+              <div class="p-4 mono text-xs space-y-1.5 bg-white flex-1">
+                ${state.scriptExecuted
+                  ? `<div class="text-gray-500">07:38:01 AM &nbsp; Notice &nbsp; Execution started</div>
+                     <div class="text-gray-700">07:38:02 AM &nbsp; Info &nbsp;&nbsp;&nbsp; Reading patient tab: ${state.form.name} (${state.form.date})</div>
+                     <div class="text-gray-700">07:38:03 AM &nbsp; Info &nbsp;&nbsp;&nbsp; Vanco Stewardship status: ${state.steward.submitted ? 'Submitted ✓' : 'Pending'}</div>
+                     <div class="text-gray-700">07:38:04 AM &nbsp; Info &nbsp;&nbsp;&nbsp; Updating Master_Consolidated A:Q...</div>
+                     <div class="text-[#137333] font-bold">07:38:05 AM &nbsp; Notice &nbsp; Execution completed ✓</div>`
+                  : `<div class="text-gray-400 italic">Waiting to run... Click "▶ Run" above.</div>`
+                }
+              </div>
             </div>
-            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer bg-white px-3 py-1 rounded-full border border-slate-300">
-              <input type="checkbox" ${state.filterVancoOnly ? 'checked' : ''} onchange="state.filterVancoOnly = this.checked; renderStep();" class="rounded text-hctm-blue" />
-              Highlight Vancomycin Only
-            </label>
+          </div>
+        </div>
+      `;
+    }
+
+    // STEP 7: Review Master_Consolidated & Confirm Yellow Box
+    function renderStep7() {
+      const isoDate = ddmmyyyyToISO(state.form.date) || state.form.date;
+      const rows = [
+        { name: 'MD AKHIR, ABDULLAH', rn: 'M929432', month: 'September', ward: 'Med 7', drug: 'Vancomycin', date: '2026-09-02', status: 'Yes', steward: true },
+        { name: 'THAVARAJAH, SUPPIAH', rn: 'M511766', month: 'September', ward: 'Med 7', drug: 'Sodium Valproate', date: '2026-09-03', status: 'Yes', steward: false },
+        { name: 'Rosnani Mohd Noor', rn: 'N928013', month: 'Disember', ward: 'Med 7', drug: 'Vancomycin', date: '2026-12-09', status: 'Yes', steward: true },
+        { name: state.form.name, rn: state.form.rn, month: state.form.month, ward: state.form.ward, drug: state.form.drug, date: isoDate, status: state.form.transferred, steward: state.form.drug === 'Vancomycin', isCurrent: true }
+      ];
+      return `
+        ${sheetsTopChrome('TDM ISO Form clerking Med 7 2026')}
+        <div class="flex-1 overflow-auto p-3 bg-white scrollbar-thin flex flex-col gap-4">
+          <div class="bg-[#ffff00]/60 border border-amber-400 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-gray-900">Before transferring, confirm your Yellow Box (Column T):</span>
+            <div class="flex items-center gap-2">
+              <select onchange="state.form.transferred=this.value; renderWorkspace();" class="px-2 py-1 rounded border border-gray-400 bg-white font-bold">
+                <option ${state.form.transferred==='No yet'?'selected':''}>No yet</option>
+                <option ${state.form.transferred==='Yes'?'selected':''}>Yes</option>
+                <option ${state.form.transferred==='To other ward'?'selected':''}>To other ward</option>
+              </select>
+              <select onchange="state.form.month=this.value; renderWorkspace();" class="px-2 py-1 rounded border border-gray-400 bg-white font-bold">
+                ${MONTHS.map(m => `<option ${state.form.month===m?'selected':''}>${m}</option>`).join('')}
+              </select>
+            </div>
           </div>
 
-          <div class="overflow-x-auto">
-            <table class="w-full sheet-table border-collapse min-w-[680px]">
-              <thead class="bg-slate-100 text-slate-700">
-                <tr>
-                  <th>Name (B)</th>
-                  <th>RN (C)</th>
-                  <th>Ward (F)</th>
-                  <th>TDM_Drug (G)</th>
-                  <th>Date (H)</th>
-                  <th>Status (N)</th>
-                  <th>Month of stat (O)</th>
-                  <th class="bg-amber-100 text-amber-900">Col Q</th>
+          <table class="w-full min-w-[780px] text-xs border-collapse">
+            <thead>
+              <tr class="bg-gray-100 text-left font-semibold text-gray-700">
+                <th class="gs-cell">Name</th>
+                <th class="gs-cell">RN</th>
+                <th class="gs-cell">Month</th>
+                <th class="gs-cell">Ward</th>
+                <th class="gs-cell">TDM_drug</th>
+                <th class="gs-cell">Start Date</th>
+                <th class="gs-cell">Transferred?</th>
+                <th class="gs-cell">Col Q: Vanco Form</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr class="${r.isCurrent ? 'bg-green-50/80 font-semibold' : 'hover:bg-blue-50/40'}">
+                  <td class="gs-cell text-[#1a73e8] underline">${r.name} ${r.isCurrent ? '(You)' : ''}</td>
+                  <td class="gs-cell">${r.rn}</td>
+                  <td class="gs-cell">${r.month}</td>
+                  <td class="gs-cell">${r.ward}</td>
+                  <td class="gs-cell">${r.drug}</td>
+                  <td class="gs-cell">${r.date}</td>
+                  <td class="gs-cell">${r.status === 'Yes' ? '<span class="text-green-700 font-bold">Yes</span>' : r.status}</td>
+                  <td class="gs-cell">
+                    ${r.steward ? `<button onclick="goToStep(4)" class="text-[#1a73e8] underline font-semibold">${r.isCurrent && state.steward.submitted ? 'Submitted ✓ (Edit)' : 'Open Form'}</button>` : '—'}
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+        ${sheetsBottomTabs('Master_Consolidated')}
+      `;
+    }
+
+    // STEP 8: Copy Tab -> Existing Spreadsheet
+    function toggleTabMenu() {
+      const m = document.getElementById('tabContextMenu');
+      if (m) m.classList.toggle('hidden');
+    }
+    function openDrivePickerModal() {
+      openModal(`
+        <div class="p-5">
+          <div class="flex items-center justify-between border-b pb-3 mb-4">
+            <h3 class="text-base font-medium text-gray-900">Select a file</h3>
+            <button onclick="closeModal()" class="text-gray-500 hover:text-gray-800">✕</button>
+          </div>
+          <input type="text" value="2026 MASTER TDM" class="w-full px-3 py-2 border border-gray-300 rounded-full text-xs mb-4 bg-gray-50">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <div onclick="closeModal(); state.tabCopied=true; showToast('Sheet copied to 2026 Master TDM stat with ISO Form clerking!'); renderBadges(); renderWorkspace();"
+              class="border-2 border-[#1a73e8] bg-blue-50 rounded-lg p-3 cursor-pointer hover:bg-blue-100 transition flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded bg-[#0f9d58] text-white flex items-center justify-center text-xs font-bold shrink-0">⊞</div>
+              <div class="text-xs font-semibold text-gray-900">2026 Master TDM stat with ISO Form clerking</div>
+            </div>
+            <div class="border border-gray-200 rounded-lg p-3 opacity-60 flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded bg-[#0f9d58] text-white flex items-center justify-center text-xs font-bold shrink-0">⊞</div>
+              <div class="text-xs text-gray-700">Med 7 Updated ...</div>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+    function renderStep8() {
+      return `
+        ${sheetsTopChrome('TDM ISO Form clerking Med 7 2026')}
+        <div class="flex-1 p-6 bg-white flex flex-col items-center justify-center relative">
+          <div class="max-w-md text-center">
+            <div class="text-3xl mb-2">${state.tabCopied ? '🎉' : '📋'}</div>
+            <h3 class="text-base font-bold text-gray-900 mb-1">${state.tabCopied ? 'Tab Copied Successfully!' : 'Click the patient tab dropdown below'}</h3>
+            <p class="text-xs text-gray-600 mb-4">
+              ${state.tabCopied
+                ? `<strong>${state.form.name}</strong> has been transferred into <strong>2026 Master TDM stat with ISO Form clerking</strong>.`
+                : 'Select <strong>Copy to → Existing spreadsheet</strong> to transfer this patient tab into the Master spreadsheet.'}
+            </p>
+            <button onclick="openDrivePickerModal()" class="px-4 py-2 bg-[#1a73e8] text-white text-xs font-semibold rounded-lg shadow-sm">Open "Copy to → Existing spreadsheet" Picker</button>
+          </div>
+          <div id="tabContextMenu" class="hidden absolute bottom-2 left-48 bg-white border border-gray-200 rounded-lg shadow-2xl w-56 py-1.5 text-xs z-40">
+            <div class="px-3 py-1.5 menu-item text-gray-700">Delete</div>
+            <div class="px-3 py-1.5 menu-item text-gray-700">Duplicate</div>
+            <div onclick="openDrivePickerModal()" class="px-3 py-1.5 bg-blue-50 text-[#1a73e8] font-semibold cursor-pointer">Copy to → Existing spreadsheet</div>
+            <div class="px-3 py-1.5 menu-item text-gray-700">Rename</div>
+          </div>
+        </div>
+        ${sheetsBottomTabs('PATIENT', true)}
+      `;
+    }
+
+    // STEP 9: Final Master Stats Dashboard (Monthly_Summary & Copy of To Print)
+    function renderStep9() {
+      const vancoCount = 13 + (state.form.drug === 'Vancomycin' ? 1 : 0);
+      return `
+        ${sheetsTopChrome('2026 Master TDM stat with ISO Form clerking')}
+        <div class="px-4 py-2 bg-[#f8f9fa] border-b border-gray-200 flex gap-2">
+          <button onclick="state.dashboardView='summary'; renderWorkspace();" class="px-3 py-1 rounded text-xs font-semibold ${state.dashboardView==='summary' ? 'bg-[#1a73e8] text-white' : 'bg-white border border-gray-300 text-gray-700'}">Monthly_Summary (=QUERY)</button>
+          <button onclick="state.dashboardView='print'; renderWorkspace();" class="px-3 py-1 rounded text-xs font-semibold ${state.dashboardView==='print' ? 'bg-[#1a73e8] text-white' : 'bg-white border border-gray-300 text-gray-700'}">Copy of To Print (Charts)</button>
+        </div>
+        <div class="flex-1 overflow-auto p-4 bg-white scrollbar-thin">
+          ${state.dashboardView === 'summary' ? `
+            <div class="text-xs font-mono bg-gray-100 px-3 py-1.5 rounded mb-3 border border-gray-200 text-gray-700">
+              =QUERY(Master_Consolidated!A:P, "SELECT D, G, F, COUNT(B) GROUP BY D, G, F")
+            </div>
+            <table class="w-full min-w-[680px] text-xs border-collapse">
+              <thead>
+                <tr class="bg-gray-100 text-left font-semibold text-gray-700">
+                  <th class="gs-cell">Month of stat</th><th class="gs-cell">TDM_drug</th><th class="gs-cell">Ward</th><th class="gs-cell">Count</th><th class="gs-cell">Discipline</th>
                 </tr>
               </thead>
               <tbody>
-                ${filtered.map(r => `
-                  <tr class="${r.vanco ? 'bg-amber-50/40' : ''}">
-                    <td class="font-medium">${r.name}</td>
-                    <td class="font-mono">${r.rn}</td>
-                    <td>${r.ward}</td>
-                    <td>${r.vanco ? `<span class="bg-amber-100 text-amber-900 font-bold px-1.5 py-0.5 rounded">${r.drug}</span>` : r.drug}</td>
-                    <td class="font-mono">${r.date}</td>
-                    <td>${r.status}</td>
-                    <td>${r.statMonth}</td>
-                    <td class="text-center">
-                      ${r.vanco
-                        ? `<button onclick="openVancoFormModal('${r.name}', '${r.rn.replace(/[^0-9]/g, '')}')" class="text-hctm-blue underline font-bold hover:text-sky-800">Open Form</button>`
-                        : `<span class="text-slate-300">—</span>`
-                      }
-                    </td>
-                  </tr>
-                `).join('')}
+                <tr><td class="gs-cell">Ogos</td><td class="gs-cell">Vancomycin</td><td class="gs-cell">Med 7</td><td class="gs-cell">2</td><td class="gs-cell">Perubatan</td></tr>
+                <tr><td class="gs-cell">September</td><td class="gs-cell">Vancomycin</td><td class="gs-cell">GICU</td><td class="gs-cell">6</td><td class="gs-cell">Rawatan Rapi</td></tr>
+                <tr><td class="gs-cell">November</td><td class="gs-cell">Vancomycin</td><td class="gs-cell">Ortho M</td><td class="gs-cell">3</td><td class="gs-cell">Ortopedik</td></tr>
+                <tr class="bg-green-50 font-semibold"><td class="gs-cell">${state.form.month}</td><td class="gs-cell">${state.form.drug}</td><td class="gs-cell">${state.form.ward}</td><td class="gs-cell">1</td><td class="gs-cell">Perubatan</td></tr>
               </tbody>
             </table>
-          </div>
+          ` : `
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="border border-gray-300 rounded-lg p-5 shadow-sm">
+                <h3 class="text-center font-bold text-sm text-gray-900 mb-5">Bilangan Kes Mengikut Jenis Ubat</h3>
+                <div class="flex items-end justify-around h-44 border-b border-l border-gray-400 px-3 pb-1 gap-3">
+                  ${[
+                    { label: 'Amino', val: 0 },
+                    { label: 'Vancomycin', val: vancoCount },
+                    { label: 'Phenytoin', val: 0 },
+                    { label: 'Digoxin', val: 0 },
+                    { label: 'Others', val: 0 }
+                  ].map(b => `
+                    <div class="flex flex-col items-center flex-1">
+                      <span class="text-xs font-bold mb-1">${b.val}</span>
+                      <div class="w-10 bg-[#4285f4] rounded-t" style="height: ${b.val > 0 ? Math.min(b.val * 9, 130) : 2}px"></div>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="flex justify-around text-[10px] text-gray-600 mt-2">
+                  <span>Amino</span><span>Vancomycin</span><span>Phenytoin</span><span>Digoxin</span><span>Others</span>
+                </div>
+              </div>
+              <div class="border border-gray-300 rounded-lg p-5 shadow-sm">
+                <h3 class="text-center font-bold text-sm text-gray-900 mb-5">Bilangan Pesakit Mengikut Disiplin</h3>
+                <div class="flex items-end justify-around h-44 border-b border-l border-gray-400 px-3 pb-1 gap-3">
+                  ${[
+                    { label: 'Perubatan', val: 3 },
+                    { label: 'Surgeri', val: 0 },
+                    { label: 'Rawatan Rapi', val: 4 },
+                    { label: 'Ortopedik', val: 5 }
+                  ].map(b => `
+                    <div class="flex flex-col items-center flex-1">
+                      <span class="text-xs font-bold mb-1">${b.val}</span>
+                      <div class="w-10 bg-[#f59e0b] rounded-t" style="height: ${b.val > 0 ? b.val * 22 : 2}px"></div>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="flex justify-around text-[10px] text-gray-600 mt-2">
+                  <span>Perubatan</span><span>Surgeri</span><span>Rawatan Rapi</span><span>Ortopedik</span>
+                </div>
+              </div>
+            </div>
+          `}
         </div>
+        ${sheetsBottomTabs('Monthly_Summary')}
       `;
     }
 
-    // STEP 7: Transfer Tab to Master Spreadsheet (For Stats)
-    function renderStep7() {
-      return `
-        ${stepHeader(7, 'Transfer Tab to Master Spreadsheet', 'Copy your completed patient tab into the Master TDM spreadsheet so monthly charts update automatically.')}
-
-        <!-- Stage Switcher Tabs -->
-        <div class="flex flex-wrap gap-2">
-          <button onclick="state.tabCopyStage='menu'; renderStep();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.tabCopyStage === 'menu' ? 'bg-hctm-navy text-white' : 'bg-white border border-slate-300 text-slate-700'}">1. Right-Click Tab → Copy to</button>
-          <button onclick="state.tabCopyStage='picker'; renderStep();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.tabCopyStage === 'picker' ? 'bg-hctm-navy text-white' : 'bg-white border border-slate-300 text-slate-700'}">2. Select Master File</button>
-          <button onclick="state.tabCopyStage='charts'; renderStep();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.tabCopyStage === 'charts' ? 'bg-hctm-navy text-white' : 'bg-white border border-slate-300 text-slate-700'}">3. View Monthly Stats</button>
-        </div>
-
-        ${state.tabCopyStage === 'menu' ? `
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-            <p class="text-xs sm:text-sm text-slate-600">At the bottom of Google Sheets, click the dropdown arrow on your patient tab:</p>
-            <div class="inline-block bg-slate-100 rounded-xl p-4 border border-slate-200">
-              <div class="bg-white border border-slate-200 rounded-lg shadow-md w-56 py-1.5 text-xs text-slate-700 mb-3">
-                <div class="px-3 py-1.5 hover:bg-slate-50">Delete</div>
-                <div class="px-3 py-1.5 hover:bg-slate-50">Duplicate</div>
-                <button onclick="state.tabCopyStage='picker'; renderStep();" class="w-full text-left px-3 py-1.5 bg-sky-50 text-hctm-blue font-bold flex items-center justify-between">
-                  <span>Copy to</span>
-                  <i class="fa-solid fa-caret-right"></i>
-                </button>
-                <div class="px-3 py-1.5 hover:bg-slate-50">Rename</div>
-              </div>
-              <div class="flex items-center gap-2 text-xs">
-                <span class="bg-white border border-slate-300 px-3 py-1 rounded-t-lg font-bold text-hctm-blue shadow-sm">CHOO, YEE YOON <i class="fa-solid fa-caret-down ml-1"></i></span>
-                <span class="text-slate-500 px-2">AINOL ADNAN</span>
-              </div>
-            </div>
-            <div>
-              <button onclick="state.tabCopyStage='picker'; renderStep();" class="px-4 py-2 bg-hctm-blue text-white text-xs font-semibold rounded-lg hover:bg-sky-700 transition">Click "Existing spreadsheet" →</button>
-            </div>
-          </div>
-        ` : ''}
-
-        ${state.tabCopyStage === 'picker' ? `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-            <div class="flex items-center gap-2 bg-slate-100 border border-slate-300 rounded-full px-4 py-2 max-w-md">
-              <i class="fa-solid fa-magnifying-glass text-slate-500 text-xs"></i>
-              <input type="text" value="2026 MASTER TDM" readonly class="bg-transparent text-xs font-semibold outline-none w-full" />
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="border border-slate-200 rounded-xl p-3 opacity-60">
-                <i class="fa-solid fa-file-excel text-emerald-600 text-2xl mb-2"></i>
-                <p class="text-xs font-medium truncate">Med 7 Updated...</p>
-              </div>
-              <button onclick="state.tabCopyStage='charts'; state.completedSteps.add(7); updateProgressUI(); renderStep(); showToast('Copied to 2026 Master TDM stat!', 'success');" class="border-2 border-hctm-blue bg-sky-50/70 rounded-xl p-3 text-left hover:bg-sky-50 transition shadow-sm">
-                <i class="fa-solid fa-file-excel text-emerald-600 text-2xl mb-2"></i>
-                <p class="text-xs font-bold text-hctm-navy">2026 Master TDM stat with ISO Form clerking</p>
-                <p class="text-[10px] text-hctm-blue mt-1 font-semibold">Click to select &amp; view stats →</p>
-              </button>
-              <div class="border border-slate-200 rounded-xl p-3 opacity-60">
-                <i class="fa-solid fa-file-excel text-emerald-600 text-2xl mb-2"></i>
-                <p class="text-xs font-medium truncate">TDM_Vancomyc...</p>
-              </div>
-            </div>
-          </div>
-        ` : ''}
-
-        ${state.tabCopyStage === 'charts' ? `
-          <div class="grid md:grid-cols-2 gap-4">
-            <!-- Chart 1: Bilangan Kes Mengikut Jenis Ubat -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-              <h4 class="text-xs font-bold text-center text-hctm-navy mb-4">Bilangan Kes Mengikut Jenis Ubat</h4>
-              <div class="flex items-end justify-around h-36 border-b border-slate-300 px-2 pb-1 gap-2">
-                <div class="flex flex-col items-center gap-1"><span class="text-[10px] font-bold">0</span><div class="w-6 bg-slate-200 rounded-t" style="height:2px"></div><span class="text-[9px] text-slate-500">Amino</span></div>
-                <div class="flex flex-col items-center gap-1"><span class="text-[10px] font-bold text-hctm-blue">13</span><div class="w-8 bg-blue-500 rounded-t" style="height:105px"></div><span class="text-[9px] font-bold text-slate-700">Vanco</span></div>
-                <div class="flex flex-col items-center gap-1"><span class="text-[10px] font-bold">0</span><div class="w-6 bg-slate-200 rounded-t" style="height:2px"></div><span class="text-[9px] text-slate-500">Pheny</span></div>
-                <div class="flex flex-col items-center gap-1"><span class="text-[10px] font-bold">0</span><div class="w-6 bg-slate-200 rounded-t" style="height:2px"></div><span class="text-[9px] text-slate-500">Digox</span></div>
-                <div class="flex flex-col items-center gap-1"><span class="text-[10px] font-bold">0</span><div class="w-6 bg-slate-200 rounded-t" style="height:2px"></div><span class="text-[9px] text-slate-500">Others</span></div>
-              </div>
-              <p class="text-[10px] text-center text-slate-400 mt-2">Tab: Copy of To Print</p>
-            </div>
-
-            <!-- Chart 2: Bilangan Pesakit Mengikut Disiplin -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-              <h4 class="text-xs font-bold text-center text-hctm-navy mb-4">Bilangan Pesakit Mengikut Disiplin</h4>
-              <div class="flex items-end justify-around h-36 border-b border-slate-300 px-2 pb-1 gap-2">
-                <div class="flex flex-col items-center gap-1"><span class="text-[10px] font-bold text-amber-600">2</span><div class="w-7 bg-hctm-amber rounded-t" style="height:40px"></div><span class="text-[9px] text-slate-600">Perubatan</span></div>
-                <div class="flex flex-col items-center gap-1"><span class="text-[10px] font-bold">0</span><div class="w-7 bg-slate-200 rounded-t" style="height:2px"></div><span class="text-[9px] text-slate-500">Surgeri</span></div>
-                <div class="flex flex-col items-center gap-1"><span class="text-[10px] font-bold text-amber-600">4</span><div class="w-7 bg-hctm-amber rounded-t" style="height:78px"></div><span class="text-[9px] text-slate-600">ICU/HDW</span></div>
-                <div class="flex flex-col items-center gap-1"><span class="text-[10px] font-bold text-amber-600">5</span><div class="w-7 bg-hctm-amber rounded-t" style="height:98px"></div><span class="text-[9px] text-slate-600">Ortopedik</span></div>
-              </div>
-              <p class="text-[10px] text-center text-slate-400 mt-2">Tab: Monthly_Summary &amp; Copy of To Print</p>
-            </div>
-          </div>
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-center gap-3 text-xs text-emerald-900">
-            <i class="fa-solid fa-circle-check text-hctm-emerald text-lg"></i>
-            <span><strong>Workflow Complete!</strong> Remember to verify your Vancomycin cases in the Stewardship Form and check your monthly summary charts.</span>
-          </div>
-        ` : ''}
-      `;
+    function renderWorkspace() {
+      const ws = document.getElementById('workspaceContainer');
+      const map = {
+        1: renderStep1, 2: renderStep2, 3: renderStep3,
+        4: renderStep4, 5: renderStep5, 6: renderStep6,
+        7: renderStep7, 8: renderStep8, 9: renderStep9
+      };
+      ws.innerHTML = map[currentStep]();
     }
 
-    // ---------- Initialize App ----------
-    window.onload = function () {
-      renderStep();
-      updateProgressUI();
-    };
+    goToStep(1);
   </script>
 </body>
 </html>
